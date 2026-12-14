@@ -48,6 +48,14 @@ with sync_playwright() as p:
     n = page.locator("#steps li").count()
     expect(page.locator("#steps li").nth(n - 1)).to_have_class("now", timeout=n * 1500 + 5000)
     assert page.locator(".arrows path.flow").count() >= n - 3, "tracé fléché incomplet"
+
+    # Parcours web du Hub : navigateur → API → PostgreSQL (nœuds hors dépôt compris).
+    page.get_by_role("button", name="Se connecter au Hub").click()
+    n = page.locator("#steps li").count()
+    assert n >= 10, n
+    expect(page.locator("#steps li").nth(n - 1)).to_have_class("now", timeout=n * 1500 + 5000)
+    expect(page.locator("#steps")).to_contain_text("Argon2id")
+    expect(page.locator('.row.pseudo').filter(has_text="PostgreSQL")).to_be_visible()
     browser.close()
 
 assert not errors, f"erreurs JavaScript : {errors}"

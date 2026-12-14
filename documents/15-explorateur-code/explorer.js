@@ -7,7 +7,7 @@ const MAP = window.CODE_MAP;
 const ROOT_REL = "../../"; // ce fichier est dans documents/15-explorateur-code/
 const $ = id => document.getElementById(id);
 const ICON = { folder: "📁", open: "📂", rust: "🦀", web: "🌐", sql: "🗄", script: "🐍", config: "⚙", doc: "📄", image: "🖼" };
-const PSEUDO_ICON = { "@user": "👤", "@windows": "🖥", "@sqlite": "💾" };
+const PSEUDO_ICON = { "@user": "👤", "@navigateur": "🌐", "@windows": "🖥", "@sqlite": "💾", "@postgres": "🐘" };
 
 function h(tag, attrs, kids) {
   const e = document.createElement(tag);
@@ -61,9 +61,9 @@ function buildTree() {
     node.files.push(f);
   });
   const ul = $("tree");
-  ul.append(pseudoRow("@user"));
+  ul.append(pseudoRow("@user"), pseudoRow("@navigateur"));
   ul.append(folderNode(root, true));
-  ul.append(pseudoRow("@windows"), pseudoRow("@sqlite"));
+  ul.append(pseudoRow("@windows"), pseudoRow("@sqlite"), pseudoRow("@postgres"));
 }
 function pseudoRow(id) {
   const b = h("button", { type: "button", class: "row pseudo", role: "treeitem", onclick: () => select(id) },

@@ -204,6 +204,18 @@ window.CODE_MAP = {
    "detail": "",
    "from": ".github/workflows/ci.yml",
    "kind": "mentionne",
+   "to": "documents/07-donnees/hub-schema-postgresql.sql"
+  },
+  {
+   "detail": "",
+   "from": ".github/workflows/ci.yml",
+   "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": ".github/workflows/ci.yml",
+   "kind": "mentionne",
    "to": "tests/e2e"
   },
   {
@@ -211,6 +223,12 @@ window.CODE_MAP = {
    "from": ".github/workflows/ci.yml",
    "kind": "mentionne",
    "to": "tests/e2e/explorer_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": ".github/workflows/ci.yml",
+   "kind": "mentionne",
+   "to": "tests/e2e/hub_smoke.py"
   },
   {
    "detail": "",
@@ -601,6 +619,42 @@ window.CODE_MAP = {
    "from": "app/ui/index.html",
    "kind": "charge",
    "to": "app/ui/styles.css"
+  },
+  {
+   "detail": "",
+   "from": "compose.yaml",
+   "kind": "mentionne",
+   "to": "documents/07-donnees"
+  },
+  {
+   "detail": "",
+   "from": "compose.yaml",
+   "kind": "mentionne",
+   "to": "documents/07-donnees/hub-schema-postgresql.sql"
+  },
+  {
+   "detail": "",
+   "from": "compose.yaml",
+   "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": "compose.yaml",
+   "kind": "mentionne",
+   "to": "hub/docker"
+  },
+  {
+   "detail": "",
+   "from": "compose.yaml",
+   "kind": "mentionne",
+   "to": "hub/docker/02-mot-de-passe-hub-app.sh"
+  },
+  {
+   "detail": "",
+   "from": "compose.yaml",
+   "kind": "mentionne",
+   "to": "hub/env.exemple"
   },
   {
    "detail": "geometry",
@@ -1522,6 +1576,228 @@ window.CODE_MAP = {
   },
   {
    "detail": "",
+   "from": "hub/Cargo.toml",
+   "kind": "mentionne",
+   "to": "crates/dsdo-core"
+  },
+  {
+   "detail": "",
+   "from": "hub/Cargo.toml",
+   "kind": "dépend de",
+   "to": "crates/dsdo-core/Cargo.toml"
+  },
+  {
+   "detail": "",
+   "from": "hub/README.md",
+   "kind": "mentionne",
+   "to": "documents/03-tableau-agile"
+  },
+  {
+   "detail": "",
+   "from": "hub/README.md",
+   "kind": "mentionne",
+   "to": "documents/07-donnees"
+  },
+  {
+   "detail": "",
+   "from": "hub/README.md",
+   "kind": "mentionne",
+   "to": "documents/07-donnees/hub-schema-postgresql.sql"
+  },
+  {
+   "detail": "",
+   "from": "hub/README.md",
+   "kind": "mentionne",
+   "to": "hub/env.exemple"
+  },
+  {
+   "detail": "",
+   "from": "hub/README.md",
+   "kind": "mentionne",
+   "to": "tests/e2e"
+  },
+  {
+   "detail": "",
+   "from": "hub/README.md",
+   "kind": "mentionne",
+   "to": "tests/e2e/hub_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": "hub/openapi.yaml",
+   "kind": "mentionne",
+   "to": "hub/src"
+  },
+  {
+   "detail": "",
+   "from": "hub/openapi.yaml",
+   "kind": "mentionne",
+   "to": "hub/src/routes"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/config.rs",
+   "kind": "mentionne",
+   "to": "hub/web"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/lib.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/config.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/lib.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/error.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/lib.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/security.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/lib.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/validation.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/main.rs",
+   "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/routes/mod.rs",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/routes/mod.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/routes/auth.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/routes/mod.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/routes/compte.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/routes/mod.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/routes/licences.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/src/routes/mod.rs",
+   "kind": "déclare le module",
+   "to": "hub/src/routes/profils.rs"
+  },
+  {
+   "detail": "model",
+   "from": "hub/src/validation.rs",
+   "kind": "importe",
+   "to": "crates/dsdo-core/src/model.rs"
+  },
+  {
+   "detail": "",
+   "from": "hub/tests/api_postgres.rs",
+   "kind": "mentionne",
+   "to": "documents/07-donnees"
+  },
+  {
+   "detail": "",
+   "from": "hub/tests/api_postgres.rs",
+   "kind": "mentionne",
+   "to": "documents/07-donnees/hub-schema-postgresql.sql"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/confidentialite.html",
+   "kind": "charge",
+   "to": "hub/web/favicon.svg"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/confidentialite.html",
+   "kind": "charge",
+   "to": "hub/web/hub.css"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/confidentialite.html",
+   "kind": "charge",
+   "to": "hub/web/index.html"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/confidentialite.html",
+   "kind": "charge",
+   "to": "hub/web/mentions-legales.html"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/index.html",
+   "kind": "charge",
+   "to": "hub/web/confidentialite.html"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/index.html",
+   "kind": "charge",
+   "to": "hub/web/favicon.svg"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/index.html",
+   "kind": "charge",
+   "to": "hub/web/hub.css"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/index.html",
+   "kind": "charge",
+   "to": "hub/web/hub.js"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/index.html",
+   "kind": "charge",
+   "to": "hub/web/mentions-legales.html"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/mentions-legales.html",
+   "kind": "charge",
+   "to": "hub/web/confidentialite.html"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/mentions-legales.html",
+   "kind": "charge",
+   "to": "hub/web/favicon.svg"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/mentions-legales.html",
+   "kind": "charge",
+   "to": "hub/web/hub.css"
+  },
+  {
+   "detail": "",
+   "from": "hub/web/mentions-legales.html",
+   "kind": "charge",
+   "to": "hub/web/index.html"
+  },
+  {
+   "detail": "",
    "from": "tests/e2e/explorer_smoke.py",
    "kind": "mentionne",
    "to": "crates/dsdo-core"
@@ -1547,6 +1823,12 @@ window.CODE_MAP = {
   {
    "detail": "",
    "from": "tests/e2e/explorer_smoke.py",
+   "kind": "mentionne",
+   "to": "tests/e2e"
+  },
+  {
+   "detail": "",
+   "from": "tests/e2e/hub_smoke.py",
    "kind": "mentionne",
    "to": "tests/e2e"
   },
@@ -2100,6 +2382,186 @@ window.CODE_MAP = {
    "detail": "",
    "from": "tools/code_map/descriptions.json",
    "kind": "mentionne",
+   "to": "hub/Cargo.toml"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/docker"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/docker/02-mot-de-passe-hub-app.sh"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/env.exemple"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/config.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/error.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/lib.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/main.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/routes"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/routes/auth.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/routes/compte.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/routes/licences.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/routes/mod.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/routes/profils.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/security.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/src/validation.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/tests"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/tests/api_postgres.rs"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/confidentialite.html"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/favicon.svg"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/hub.css"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/hub.js"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/index.html"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/mentions-legales.html"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "hub/web/robots.txt"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
    "to": "tests/e2e"
   },
   {
@@ -2107,6 +2569,12 @@ window.CODE_MAP = {
    "from": "tools/code_map/descriptions.json",
    "kind": "mentionne",
    "to": "tests/e2e/explorer_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
+   "to": "tests/e2e/hub_smoke.py"
   },
   {
    "detail": "",
@@ -2134,11 +2602,17 @@ window.CODE_MAP = {
   }
  ],
  "files": {
+  ".dockerignore": {
+   "kind": "config",
+   "lines": null,
+   "role": "Fichiers exclus du contexte de construction Docker (compilation, secrets .env, historique Git).",
+   "size": 61
+  },
   ".github/workflows/ci.yml": {
    "kind": "config",
-   "lines": 158,
-   "role": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, installateurs Windows, contrôle de synchronisation des documents générés.",
-   "size": 5779
+   "lines": 220,
+   "role": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, Hub web (API sur PostgreSQL + navigateur), image Docker du Hub, installateurs Windows, contrôle de synchronisation des documents générés.",
+   "size": 8344
   },
   ".gitignore": {
    "kind": "config",
@@ -2160,15 +2634,15 @@ window.CODE_MAP = {
   },
   "Cargo.lock": {
    "kind": "config",
-   "lines": 4270,
+   "lines": 4802,
    "role": "Versions exactes de toutes les dépendances Rust (constructions reproductibles, audit).",
-   "size": 103728
+   "size": 116303
   },
   "Cargo.toml": {
    "kind": "config",
    "lines": 18,
    "role": "Workspace Rust : liste des crates et dépendances communes (serde, rusqlite…).",
-   "size": 516
+   "size": 530
   },
   "README.md": {
    "kind": "config",
@@ -2271,6 +2745,12 @@ window.CODE_MAP = {
    "lines": 65,
    "role": "Styles : thème sombre, composants, contrastes conformes, mise en page responsive.",
    "size": 5391
+  },
+  "compose.yaml": {
+   "kind": "config",
+   "lines": 37,
+   "role": "Environnement de développement du Hub : PostgreSQL 16 (schéma appliqué au premier démarrage) + image de l'API. Secrets lus dans .env (non versionné).",
+   "size": 1442
   },
   "crates/dsdo-core/Cargo.toml": {
    "kind": "config",
@@ -2558,7 +3038,7 @@ window.CODE_MAP = {
    "kind": "doc",
    "lines": 323,
    "role": "Logique : arbre, panneaux, liens d'utilisation, tracés fléchés animés.",
-   "size": 16465
+   "size": 16559
   },
   "documents/15-explorateur-code/index.html": {
    "kind": "doc",
@@ -2572,6 +3052,156 @@ window.CODE_MAP = {
    "role": "Index de la documentation et ordre de lecture.",
    "size": 3049
   },
+  "hub/Cargo.toml": {
+   "kind": "config",
+   "lines": 35,
+   "role": "Manifeste du crate dsdo-hub : axum, tokio-postgres, argon2, hmac/sha2 ; réutilise dsdo-core sans SQLite.",
+   "size": 1004
+  },
+  "hub/Dockerfile": {
+   "kind": "config",
+   "lines": null,
+   "role": "Image en deux étapes : compilation Rust puis image Debian minimale exécutée par un utilisateur sans privilèges (uid 10001).",
+   "size": 657
+  },
+  "hub/README.md": {
+   "kind": "config",
+   "lines": 54,
+   "role": "Mode d'emploi du Hub : contenu, lancement avec ou sans Docker, tests.",
+   "size": 2616
+  },
+  "hub/docker/02-mot-de-passe-hub-app.sh": {
+   "kind": "config",
+   "lines": 8,
+   "role": "Donne son mot de passe (venu de l'environnement) au compte applicatif hub_app à la création de la base.",
+   "size": 318
+  },
+  "hub/env.exemple": {
+   "kind": "config",
+   "lines": null,
+   "role": "Modèle de fichier .env (valeurs factices à remplacer) : mots de passe PostgreSQL, clé des jetons, sel des IP.",
+   "size": 368
+  },
+  "hub/openapi.yaml": {
+   "kind": "config",
+   "lines": 228,
+   "role": "Contrat OpenAPI 3.1 de l'API : routes, corps, codes de réponse (200/201/204/400/401/404/409/412/428/429).",
+   "size": 8135
+  },
+  "hub/src/config.rs": {
+   "kind": "rust",
+   "lines": 97,
+   "role": "Configuration par variables d'environnement ; refuse de démarrer sans secret de 32 caractères minimum.",
+   "size": 3426
+  },
+  "hub/src/error.rs": {
+   "kind": "rust",
+   "lines": 85,
+   "role": "Erreurs au format application/problem+json ; le détail technique reste dans le journal du serveur.",
+   "size": 3042
+  },
+  "hub/src/lib.rs": {
+   "kind": "rust",
+   "lines": 134,
+   "role": "Routeur (API + site statique), en-têtes de sécurité (CSP, nosniff, HSTS…), limite de 64 Kio, extracteurs AuthUser (jeton + compte non supprimé) et ClientIp.",
+   "size": 5213
+  },
+  "hub/src/main.rs": {
+   "kind": "rust",
+   "lines": 33,
+   "role": "Démarrage du serveur : lit la configuration, vérifie la base, écoute en HTTP avec l'adresse IP du client.",
+   "size": 1241
+  },
+  "hub/src/routes/auth.rs": {
+   "kind": "rust",
+   "lines": 123,
+   "role": "Inscription (réponse identique si l'adresse existe) et connexion (limitation des tentatives, journal avec IP hachée, jeton).",
+   "size": 4781
+  },
+  "hub/src/routes/compte.rs": {
+   "kind": "rust",
+   "lines": 126,
+   "role": "Mon compte, export de toutes mes données (RGPD art. 15/20), suppression confirmée par mot de passe en une transaction (art. 17).",
+   "size": 4624
+  },
+  "hub/src/routes/licences.rs": {
+   "kind": "rust",
+   "lines": 171,
+   "role": "Licences et postes : liste, activation (409 au-delà du maximum, garanti par le déclencheur SQL), libération, vérification d'une clé par l'application.",
+   "size": 6515
+  },
+  "hub/src/routes/mod.rs": {
+   "kind": "rust",
+   "lines": 46,
+   "role": "Table des routes /api/v1, en-tête Cache-Control: no-store, sonde /sante.",
+   "size": 1875
+  },
+  "hub/src/routes/profils.rs": {
+   "kind": "rust",
+   "lines": 158,
+   "role": "Synchronisation des profils avec verrou optimiste : ETag, If-Match (412 si modifié ailleurs), If-None-Match: * pour créer, 428 sinon.",
+   "size": 5993
+  },
+  "hub/src/security.rs": {
+   "kind": "rust",
+   "lines": 190,
+   "role": "Argon2id (mots de passe), jetons HS256 de 15 min (alg imposé, signature en temps constant), SHA-256 des clés et empreintes, HMAC des IP.",
+   "size": 8406
+  },
+  "hub/src/validation.rs": {
+   "kind": "rust",
+   "lines": 160,
+   "role": "Validation serveur : e-mail, mot de passe (12 à 128 caractères), noms, système, empreinte, document de profil validé par dsdo-core.",
+   "size": 6263
+  },
+  "hub/tests/api_postgres.rs": {
+   "kind": "rust",
+   "lines": 345,
+   "role": "Parcours complet sur PostgreSQL 16 avec le compte hub_app : inscription, connexion, 429, licences, 409, profils, 412, 413, export, suppression, moindre privilège.",
+   "size": 17471
+  },
+  "hub/web/confidentialite.html": {
+   "kind": "web",
+   "lines": 57,
+   "role": "Politique de confidentialité : données, finalités, bases légales, durées, droits, sécurité (modèle à faire valider).",
+   "size": 3788
+  },
+  "hub/web/favicon.svg": {
+   "kind": "config",
+   "lines": 2,
+   "role": "Icône du site (deux zones, aux couleurs de DSDO).",
+   "size": 178
+  },
+  "hub/web/hub.css": {
+   "kind": "web",
+   "lines": 83,
+   "role": "Styles du site, mobile d'abord (élargi à partir de 720 px), cibles tactiles de 44 px, contrastes vérifiés.",
+   "size": 5119
+  },
+  "hub/web/hub.js": {
+   "kind": "web",
+   "lines": 279,
+   "role": "Appels fetch à l'API, jeton gardé en mémoire uniquement, affichage par textContent (pas de XSS), onglets accessibles au clavier, export JSON.",
+   "size": 10028
+  },
+  "hub/web/index.html": {
+   "kind": "web",
+   "lines": 125,
+   "role": "Page unique du site : vitrine (SEO : titre, description, Open Graph), connexion, inscription avec consentement, espace client à onglets.",
+   "size": 7110
+  },
+  "hub/web/mentions-legales.html": {
+   "kind": "web",
+   "lines": 34,
+   "role": "Mentions légales (LCEN art. 6) : modèle avec les champs éditeur/hébergeur à compléter.",
+   "size": 1812
+  },
+  "hub/web/robots.txt": {
+   "kind": "config",
+   "lines": 4,
+   "role": "Indexation : vitrine et pages légales autorisées, API exclue.",
+   "size": 127
+  },
   "rustfmt.toml": {
    "kind": "config",
    "lines": 3,
@@ -2584,6 +3214,12 @@ window.CODE_MAP = {
    "role": "Scénario automatisé du document explicatif interactif (boîte de document, dossier, liens, tracé complet).",
    "size": 2431
   },
+  "tests/e2e/hub_smoke.py": {
+   "kind": "script",
+   "lines": 149,
+   "role": "Test de bout en bout du site du Hub dans Chrome : en-têtes, inscription, connexion, licences, profils, export, mobile, suppression, pages légales.",
+   "size": 7204
+  },
   "tests/e2e/ui_smoke.py": {
    "kind": "script",
    "lines": 89,
@@ -2592,9 +3228,9 @@ window.CODE_MAP = {
   },
   "tools/build_code_map.py": {
    "kind": "script",
-   "lines": 221,
+   "lines": 223,
    "role": "Génère les données de l'explorateur de code en lisant le dépôt ; vérifie que tout est décrit et que les parcours existent toujours.",
-   "size": 9265
+   "size": 9424
   },
   "tools/build_prototype.py": {
    "kind": "script",
@@ -2604,9 +3240,9 @@ window.CODE_MAP = {
   },
   "tools/code_map/descriptions.json": {
    "kind": "config",
-   "lines": 648,
+   "lines": 791,
    "role": "Descriptions des dossiers/fichiers/documents et définition des parcours fléchés (vérifiés contre le code).",
-   "size": 30591
+   "size": 39128
   }
  },
  "flows": [
@@ -3063,7 +3699,7 @@ window.CODE_MAP = {
     },
     {
      "label": "cargo audit sur les versions exactes",
-     "line": 1679,
+     "line": 1895,
      "node": "Cargo.lock",
      "symbol": "libsqlite3-sys"
     },
@@ -3080,6 +3716,135 @@ window.CODE_MAP = {
     }
    ],
    "title": "Un push déclenche la CI"
+  },
+  {
+   "desc": "Du formulaire de connexion au jeton d'accès, avec limitation des tentatives.",
+   "id": "connexion-hub",
+   "steps": [
+    {
+     "label": "Saisit e-mail et mot de passe",
+     "line": null,
+     "node": "@user"
+    },
+    {
+     "label": "Formulaire de connexion",
+     "line": 55,
+     "node": "hub/web/index.html",
+     "symbol": "id=\"formConnexion\""
+    },
+    {
+     "label": "Contrôle de forme puis fetch POST /api/v1/auth/connexion",
+     "line": 85,
+     "node": "hub/web/hub.js",
+     "symbol": "async function connexion"
+    },
+    {
+     "label": "Requête HTTPS (JSON)",
+     "line": null,
+     "node": "@navigateur"
+    },
+    {
+     "label": "Routeur : taille maximale, en-têtes de sécurité",
+     "line": 132,
+     "node": "hub/src/lib.rs",
+     "symbol": "RequestBodyLimitLayer::new"
+    },
+    {
+     "label": "Aiguillage vers le gestionnaire",
+     "line": 27,
+     "node": "hub/src/routes/mod.rs",
+     "symbol": "\"/auth/connexion\""
+    },
+    {
+     "label": "Compte les échecs récents (IP hachée, compte) : 429 au-delà de 5",
+     "line": 59,
+     "node": "hub/src/routes/auth.rs",
+     "symbol": "pub async fn connexion"
+    },
+    {
+     "label": "SELECT sur hub.journal_connexion puis hub.utilisateur",
+     "line": null,
+     "node": "@postgres"
+    },
+    {
+     "label": "Vérification Argon2id (hachage factice si compte inconnu)",
+     "line": 35,
+     "node": "hub/src/security.rs",
+     "symbol": "pub fn verify_password"
+    },
+    {
+     "label": "Émet un jeton HS256 de 15 minutes",
+     "line": 95,
+     "node": "hub/src/security.rs",
+     "symbol": "pub fn issue_token"
+    },
+    {
+     "label": "Jeton gardé en mémoire, espace client affiché",
+     "line": 125,
+     "node": "hub/web/hub.js",
+     "symbol": "async function afficherEspace"
+    }
+   ],
+   "title": "Se connecter au Hub"
+  },
+  {
+   "desc": "Un PC envoie un profil ; si un autre PC l'a modifié entre-temps, le serveur refuse (412).",
+   "id": "synchro-profil",
+   "steps": [
+    {
+     "label": "Modifie un profil sur son PC",
+     "line": null,
+     "node": "@user"
+    },
+    {
+     "label": "Contrat : PUT avec If-Match \"version\"",
+     "line": 198,
+     "node": "hub/openapi.yaml",
+     "symbol": "/profils/{nom}:"
+    },
+    {
+     "label": "Vérifie le jeton et que le compte existe toujours",
+     "line": 66,
+     "node": "hub/src/lib.rs",
+     "symbol": "impl<S> FromRequestParts<S> for AuthUser"
+    },
+    {
+     "label": "Lit If-Match / If-None-Match",
+     "line": 78,
+     "node": "hub/src/routes/profils.rs",
+     "symbol": "pub async fn enregistrer"
+    },
+    {
+     "label": "Valide le document",
+     "line": 87,
+     "node": "hub/src/validation.rs",
+     "symbol": "pub fn sync_document"
+    },
+    {
+     "label": "Même validation des dispositions que l'application de bureau",
+     "line": 117,
+     "node": "crates/dsdo-core/src/model.rs",
+     "symbol": "pub fn validate"
+    },
+    {
+     "label": "UPDATE atomique seulement si la version correspond",
+     "line": 120,
+     "node": "hub/src/routes/profils.rs",
+     "symbol": "AND version = $3 RETURNING version"
+    },
+    {
+     "label": "hub.profil_synchro (JSONB, version + 1)",
+     "line": null,
+     "node": "@postgres"
+    },
+    {
+     "label": "Réponse 200 avec le nouvel ETag, ou 412 si conflit",
+     "line": 23,
+     "node": "hub/src/routes/profils.rs",
+     "symbol": "fn with_etag"
+    }
+   ],
+   "title": "Synchroniser un profil (verrou optimiste)"
   }
  ],
  "folders": {
@@ -3106,12 +3871,20 @@ window.CODE_MAP = {
   "documents/06-prototype": "Prototype cliquable autonome.",
   "documents/07-donnees": "Modélisation des données (MCD, MLD, MPD) et scripts SQL.",
   "documents/15-explorateur-code": "Ce document explicatif interactif (généré depuis le code).",
+  "hub": "DSDO Hub (sprint 5) : API REST Rust (axum) + site web, adossés à PostgreSQL 16. Comptes, licences, postes, profils synchronisés, droits RGPD.",
+  "hub/docker": "Scripts d'initialisation du conteneur PostgreSQL (docker compose).",
+  "hub/src": "Code serveur du Hub : démarrage, routeur, sécurité, validation, configuration.",
+  "hub/src/routes": "Gestionnaires HTTP de l'API /api/v1, un fichier par ressource (auth, compte, licences, profils).",
+  "hub/tests": "Test d'intégration du Hub sur une vraie base PostgreSQL (lancé par la CI avec --include-ignored).",
+  "hub/web": "Site du Hub servi par l'API : vitrine, espace client, pages légales. HTML/CSS/JS sans dépendance, CSP stricte.",
   "tests": "Tests automatisés hors Rust.",
   "tests/e2e": "Tests de bout en bout de l'interface (Playwright).",
   "tools": "Scripts d'outillage (génération des documents synchronisés avec le code).",
   "tools/code_map": "Descriptions et parcours utilisés pour générer l'explorateur de code."
  },
  "pseudo": {
+  "@navigateur": "Navigateur du client (site du Hub)",
+  "@postgres": "Serveur PostgreSQL 16, schéma hub (hors dépôt)",
   "@sqlite": "Fichier dsdo.sqlite dans %APPDATA% (hors dépôt)",
   "@user": "Utilisateur (souris, clavier, développeur)",
   "@windows": "Windows : user32, DWM, explorer.exe (hors dépôt)"

@@ -22,11 +22,13 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DESC = ROOT / "tools" / "code_map" / "descriptions.json"
 OUT = ROOT / "documents" / "15-explorateur-code" / "data.js"
-TEXT_EXT = {".lock", ".rs", ".js", ".html", ".css", ".toml", ".json", ".py", ".yml", ".sql", ".md"}
+TEXT_EXT = {".lock", ".yaml", ".sh", ".txt", ".svg", ".rs", ".js", ".html", ".css", ".toml", ".json", ".py", ".yml", ".sql", ".md"}
 PSEUDO = {
     "@user": "Utilisateur (souris, clavier, développeur)",
     "@windows": "Windows : user32, DWM, explorer.exe (hors dépôt)",
     "@sqlite": "Fichier dsdo.sqlite dans %APPDATA% (hors dépôt)",
+    "@navigateur": "Navigateur du client (site du Hub)",
+    "@postgres": "Serveur PostgreSQL 16, schéma hub (hors dépôt)",
 }
 
 

@@ -26,10 +26,16 @@
     "documents/05-maquettes/img": "Captures de l'interface réelle utilisées comme maquettes.",
     "documents/06-prototype": "Prototype cliquable autonome.",
     "documents/07-donnees": "Modélisation des données (MCD, MLD, MPD) et scripts SQL.",
-    "documents/15-explorateur-code": "Ce document explicatif interactif (généré depuis le code)."
+    "documents/15-explorateur-code": "Ce document explicatif interactif (généré depuis le code).",
+    "hub": "DSDO Hub (sprint 5) : API REST Rust (axum) + site web, adossés à PostgreSQL 16. Comptes, licences, postes, profils synchronisés, droits RGPD.",
+    "hub/src": "Code serveur du Hub : démarrage, routeur, sécurité, validation, configuration.",
+    "hub/src/routes": "Gestionnaires HTTP de l'API /api/v1, un fichier par ressource (auth, compte, licences, profils).",
+    "hub/tests": "Test d'intégration du Hub sur une vraie base PostgreSQL (lancé par la CI avec --include-ignored).",
+    "hub/web": "Site du Hub servi par l'API : vitrine, espace client, pages légales. HTML/CSS/JS sans dépendance, CSP stricte.",
+    "hub/docker": "Scripts d'initialisation du conteneur PostgreSQL (docker compose)."
   },
   "files": {
-    ".github/workflows/ci.yml": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, installateurs Windows, contrôle de synchronisation des documents générés.",
+    ".github/workflows/ci.yml": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, Hub web (API sur PostgreSQL + navigateur), image Docker du Hub, installateurs Windows, contrôle de synchronisation des documents générés.",
     ".gitignore": "Fichiers à ne jamais versionner : compilation, bases locales, secrets (.env).",
     "AGENTS.md": "Consignes pour toute personne ou IA qui reprend le dépôt (règles Git, tests, sécurité).",
     "BILAN_BASCULE_HORS_LIMITE.md": "Document de passation : état exact du projet et prochaine action.",
@@ -98,7 +104,35 @@
     "documents/15-explorateur-code/explorer.css": "Styles de l'explorateur.",
     "documents/15-explorateur-code/explorer.js": "Logique : arbre, panneaux, liens d'utilisation, tracés fléchés animés.",
     "documents/15-explorateur-code/data.js": "Données générées par tools/build_code_map.py (ne pas modifier à la main).",
-    "tests/e2e/explorer_smoke.py": "Scénario automatisé du document explicatif interactif (boîte de document, dossier, liens, tracé complet)."
+    "tests/e2e/explorer_smoke.py": "Scénario automatisé du document explicatif interactif (boîte de document, dossier, liens, tracé complet).",
+    ".dockerignore": "Fichiers exclus du contexte de construction Docker (compilation, secrets .env, historique Git).",
+    "compose.yaml": "Environnement de développement du Hub : PostgreSQL 16 (schéma appliqué au premier démarrage) + image de l'API. Secrets lus dans .env (non versionné).",
+    "hub/Cargo.toml": "Manifeste du crate dsdo-hub : axum, tokio-postgres, argon2, hmac/sha2 ; réutilise dsdo-core sans SQLite.",
+    "hub/Dockerfile": "Image en deux étapes : compilation Rust puis image Debian minimale exécutée par un utilisateur sans privilèges (uid 10001).",
+    "hub/README.md": "Mode d'emploi du Hub : contenu, lancement avec ou sans Docker, tests.",
+    "hub/env.exemple": "Modèle de fichier .env (valeurs factices à remplacer) : mots de passe PostgreSQL, clé des jetons, sel des IP.",
+    "hub/openapi.yaml": "Contrat OpenAPI 3.1 de l'API : routes, corps, codes de réponse (200/201/204/400/401/404/409/412/428/429).",
+    "hub/docker/02-mot-de-passe-hub-app.sh": "Donne son mot de passe (venu de l'environnement) au compte applicatif hub_app à la création de la base.",
+    "hub/src/main.rs": "Démarrage du serveur : lit la configuration, vérifie la base, écoute en HTTP avec l'adresse IP du client.",
+    "hub/src/lib.rs": "Routeur (API + site statique), en-têtes de sécurité (CSP, nosniff, HSTS…), limite de 64 Kio, extracteurs AuthUser (jeton + compte non supprimé) et ClientIp.",
+    "hub/src/config.rs": "Configuration par variables d'environnement ; refuse de démarrer sans secret de 32 caractères minimum.",
+    "hub/src/error.rs": "Erreurs au format application/problem+json ; le détail technique reste dans le journal du serveur.",
+    "hub/src/security.rs": "Argon2id (mots de passe), jetons HS256 de 15 min (alg imposé, signature en temps constant), SHA-256 des clés et empreintes, HMAC des IP.",
+    "hub/src/validation.rs": "Validation serveur : e-mail, mot de passe (12 à 128 caractères), noms, système, empreinte, document de profil validé par dsdo-core.",
+    "hub/src/routes/mod.rs": "Table des routes /api/v1, en-tête Cache-Control: no-store, sonde /sante.",
+    "hub/src/routes/auth.rs": "Inscription (réponse identique si l'adresse existe) et connexion (limitation des tentatives, journal avec IP hachée, jeton).",
+    "hub/src/routes/compte.rs": "Mon compte, export de toutes mes données (RGPD art. 15/20), suppression confirmée par mot de passe en une transaction (art. 17).",
+    "hub/src/routes/licences.rs": "Licences et postes : liste, activation (409 au-delà du maximum, garanti par le déclencheur SQL), libération, vérification d'une clé par l'application.",
+    "hub/src/routes/profils.rs": "Synchronisation des profils avec verrou optimiste : ETag, If-Match (412 si modifié ailleurs), If-None-Match: * pour créer, 428 sinon.",
+    "hub/tests/api_postgres.rs": "Parcours complet sur PostgreSQL 16 avec le compte hub_app : inscription, connexion, 429, licences, 409, profils, 412, 413, export, suppression, moindre privilège.",
+    "hub/web/index.html": "Page unique du site : vitrine (SEO : titre, description, Open Graph), connexion, inscription avec consentement, espace client à onglets.",
+    "hub/web/hub.css": "Styles du site, mobile d'abord (élargi à partir de 720 px), cibles tactiles de 44 px, contrastes vérifiés.",
+    "hub/web/hub.js": "Appels fetch à l'API, jeton gardé en mémoire uniquement, affichage par textContent (pas de XSS), onglets accessibles au clavier, export JSON.",
+    "hub/web/confidentialite.html": "Politique de confidentialité : données, finalités, bases légales, durées, droits, sécurité (modèle à faire valider).",
+    "hub/web/mentions-legales.html": "Mentions légales (LCEN art. 6) : modèle avec les champs éditeur/hébergeur à compléter.",
+    "hub/web/robots.txt": "Indexation : vitrine et pages légales autorisées, API exclue.",
+    "hub/web/favicon.svg": "Icône du site (deux zones, aux couleurs de DSDO).",
+    "tests/e2e/hub_smoke.py": "Test de bout en bout du site du Hub dans Chrome : en-têtes, inscription, connexion, licences, profils, export, mobile, suppression, pages légales."
   },
   "documents": [
     {
@@ -640,6 +674,115 @@
         {
           "node": "@user",
           "label": "Artefacts téléchargeables, CI verte ou rouge"
+        }
+      ]
+    },
+    {
+      "id": "connexion-hub",
+      "title": "Se connecter au Hub",
+      "desc": "Du formulaire de connexion au jeton d'accès, avec limitation des tentatives.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Saisit e-mail et mot de passe"
+        },
+        {
+          "node": "hub/web/index.html",
+          "symbol": "id=\"formConnexion\"",
+          "label": "Formulaire de connexion"
+        },
+        {
+          "node": "hub/web/hub.js",
+          "symbol": "async function connexion",
+          "label": "Contrôle de forme puis fetch POST /api/v1/auth/connexion"
+        },
+        {
+          "node": "@navigateur",
+          "label": "Requête HTTPS (JSON)"
+        },
+        {
+          "node": "hub/src/lib.rs",
+          "symbol": "RequestBodyLimitLayer::new",
+          "label": "Routeur : taille maximale, en-têtes de sécurité"
+        },
+        {
+          "node": "hub/src/routes/mod.rs",
+          "symbol": "\"/auth/connexion\"",
+          "label": "Aiguillage vers le gestionnaire"
+        },
+        {
+          "node": "hub/src/routes/auth.rs",
+          "symbol": "pub async fn connexion",
+          "label": "Compte les échecs récents (IP hachée, compte) : 429 au-delà de 5"
+        },
+        {
+          "node": "@postgres",
+          "label": "SELECT sur hub.journal_connexion puis hub.utilisateur"
+        },
+        {
+          "node": "hub/src/security.rs",
+          "symbol": "pub fn verify_password",
+          "label": "Vérification Argon2id (hachage factice si compte inconnu)"
+        },
+        {
+          "node": "hub/src/security.rs",
+          "symbol": "pub fn issue_token",
+          "label": "Émet un jeton HS256 de 15 minutes"
+        },
+        {
+          "node": "hub/web/hub.js",
+          "symbol": "async function afficherEspace",
+          "label": "Jeton gardé en mémoire, espace client affiché"
+        }
+      ]
+    },
+    {
+      "id": "synchro-profil",
+      "title": "Synchroniser un profil (verrou optimiste)",
+      "desc": "Un PC envoie un profil ; si un autre PC l'a modifié entre-temps, le serveur refuse (412).",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Modifie un profil sur son PC"
+        },
+        {
+          "node": "hub/openapi.yaml",
+          "symbol": "/profils/{nom}:",
+          "label": "Contrat : PUT avec If-Match \"version\""
+        },
+        {
+          "node": "hub/src/lib.rs",
+          "symbol": "impl<S> FromRequestParts<S> for AuthUser",
+          "label": "Vérifie le jeton et que le compte existe toujours"
+        },
+        {
+          "node": "hub/src/routes/profils.rs",
+          "symbol": "pub async fn enregistrer",
+          "label": "Lit If-Match / If-None-Match"
+        },
+        {
+          "node": "hub/src/validation.rs",
+          "symbol": "pub fn sync_document",
+          "label": "Valide le document"
+        },
+        {
+          "node": "crates/dsdo-core/src/model.rs",
+          "symbol": "pub fn validate",
+          "label": "Même validation des dispositions que l'application de bureau"
+        },
+        {
+          "node": "hub/src/routes/profils.rs",
+          "symbol": "AND version = $3 RETURNING version",
+          "label": "UPDATE atomique seulement si la version correspond"
+        },
+        {
+          "node": "@postgres",
+          "label": "hub.profil_synchro (JSONB, version + 1)"
+        },
+        {
+          "node": "hub/src/routes/profils.rs",
+          "symbol": "fn with_etag",
+          "label": "Réponse 200 avec le nouvel ETag, ou 412 si conflit"
         }
       ]
     }
