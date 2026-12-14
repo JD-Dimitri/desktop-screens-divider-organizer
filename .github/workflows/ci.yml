@@ -117,9 +117,11 @@ jobs:
         run: |
           sqlite3 t.sqlite ".backup sauvegarde.sqlite"
           test "$(sqlite3 sauvegarde.sqlite 'SELECT count(*) FROM zone')" = "$(sqlite3 t.sqlite 'SELECT count(*) FROM zone')"
-          pg_dump -Fc -n hub -f hub.dump
-          createdb dsdo_restauree
-          pg_restore -d dsdo_restauree hub.dump
+          # Outils de la même version que le serveur (ceux du runner sont plus récents : dump incompatible)
+          PG="docker exec ${{ job.services.postgres.id }}"
+          $PG pg_dump -U postgres -Fc -n hub -f /tmp/hub.dump dsdo
+          $PG createdb -U postgres dsdo_restauree
+          $PG pg_restore -U postgres -d dsdo_restauree /tmp/hub.dump
           test "$(psql -d dsdo_restauree -tAc 'SELECT count(*) FROM hub.licence')" = "2"
           test "$(psql -d dsdo_restauree -tAc 'SELECT count(*) FROM hub.poste')" = "3"  # 2 du jeu d'essai + 1 ajouté par les tests négatifs
 

@@ -2136,9 +2136,9 @@ window.CODE_MAP = {
  "files": {
   ".github/workflows/ci.yml": {
    "kind": "config",
-   "lines": 156,
+   "lines": 158,
    "role": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, installateurs Windows, contrôle de synchronisation des documents générés.",
-   "size": 5547
+   "size": 5779
   },
   ".gitignore": {
    "kind": "config",
@@ -2154,9 +2154,9 @@ window.CODE_MAP = {
   },
   "BILAN_BASCULE_HORS_LIMITE.md": {
    "kind": "config",
-   "lines": 76,
+   "lines": 77,
    "role": "Document de passation : état exact du projet et prochaine action.",
-   "size": 6750
+   "size": 6995
   },
   "Cargo.lock": {
    "kind": "config",

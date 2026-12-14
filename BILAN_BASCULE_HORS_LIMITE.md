@@ -31,7 +31,8 @@ REINIT. : aucune limite annoncée dans cette session (pas de date inventée).
 ## Résultats CI (GitHub Actions, workflow « CI »)
 - Commit `34ff165` : qualité Linux ✅, tests Windows ✅ (le code Win32 compile et passe clippy sur Windows réel), interface ✅, audit ✅ ; installateurs annulés par un push suivant (annulation automatique des exécutions obsolètes).
 - Commit `0206995` : audit ❌ (RUSTSEC-2026-0459, SQLite) → corrigé dans `34ff165`.
-- Exécutions suivantes : consulter l'onglet Actions de la branche (statut vérifié et reporté dans le fil du projet après chaque push).
+- Commit `e731c8c` : 6 jobs verts sur 7, dont **installateurs Windows ✅** (artefact `dsdo-windows-installateurs`, 6,5 Mo) ; le job SQL a échoué à l'étape sauvegarde/restauration (outils `pg_dump` 17 du runner incompatibles avec le serveur 16) → corrigé en utilisant les outils du conteneur (commit suivant).
+- Exécutions suivantes : consulter l'onglet Actions de la branche.
 
 ## Travaux restants
 1. Recette manuelle sur Windows 11 (US-26) et test de l'installateur sur machine propre (US-25).
