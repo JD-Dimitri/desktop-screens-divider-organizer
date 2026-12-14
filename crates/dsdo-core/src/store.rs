@@ -422,6 +422,25 @@ mod tests {
     }
 
     #[test]
+    fn database_constraints_are_a_second_safety_net() {
+        // Même si la validation Rust était contournée, la base refuse les données incohérentes.
+        let mut s = Store::open_in_memory().unwrap();
+        let id = s.save_profile(&sample()).unwrap();
+        let lid: i64 =
+            s.conn.query_row("SELECT id FROM layout WHERE profile_id = ?1 LIMIT 1", [id], |r| r.get(0)).unwrap();
+        let bad = [
+            "INSERT INTO zone(layout_id, position, name, x, y, w, h) VALUES (?1, 50, 'hors écran', 0.9, 0, 0.5, 1)",
+            "INSERT INTO zone(layout_id, position, name, x, y, w, h, kind) VALUES (?1, 51, 'k', 0, 0, 1, 1, 'tout')",
+            "INSERT INTO zone(layout_id, position, name, x, y, w, h, color) VALUES (?1, 52, 'c', 0, 0, 1, 1, 'bleu')",
+            "INSERT INTO window_rule(profile_id, name, zone_index) VALUES (?1, 'vide', 0)",
+            "INSERT INTO layout(profile_id, name) VALUES (?1 + 1000, 'orpheline')",
+        ];
+        for sql in bad {
+            assert!(s.conn.execute(sql, [lid.max(id)]).is_err(), "aurait dû échouer : {sql}");
+        }
+    }
+
+    #[test]
     fn reopen_file_keeps_data() {
         let dir = std::env::temp_dir().join(format!("dsdo-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();

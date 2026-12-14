@@ -30,7 +30,9 @@ CREATE TABLE IF NOT EXISTS zone (
     w           REAL    NOT NULL CHECK (w > 0 AND w <= 1),
     h           REAL    NOT NULL CHECK (h > 0 AND h <= 1),
     kind        TEXT    NOT NULL DEFAULT 'mixed' CHECK (kind IN ('mixed', 'windows', 'icons')),
-    color       TEXT    NOT NULL DEFAULT '#4F7CFF',
+    color       TEXT    NOT NULL DEFAULT '#4F7CFF' CHECK (color GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'),
+    -- La zone doit tenir dans l'écran (tolérance pour les arrondis en virgule flottante).
+    CHECK (x + w <= 1.000001 AND y + h <= 1.000001),
     UNIQUE (layout_id, position)
 );
 

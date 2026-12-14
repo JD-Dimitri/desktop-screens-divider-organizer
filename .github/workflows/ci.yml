@@ -70,6 +70,45 @@ jobs:
           name: captures-interface
           path: captures/
 
+  bases-de-donnees:
+    name: Scripts SQL (SQLite + PostgreSQL 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: dsdo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci-only-password
+      PGDATABASE: dsdo
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y sqlite3
+      - name: SQLite - schéma, jeu d'essai, requêtes
+        working-directory: documents/07-donnees
+        run: |
+          sqlite3 t.sqlite < ../../crates/dsdo-core/sql/schema_v1.sql
+          sqlite3 t.sqlite < jeu-essai-sqlite.sql
+          sqlite3 t.sqlite < requetes-sqlite.sql
+          # Les contrôles d'intégrité listés en fin de jeu d'essai doivent tous échouer
+          grep -E '^-- [0-9]\. ' jeu-essai-sqlite.sql | sed -E 's/^-- [0-9]\. [^:]*: *//' | while read -r q; do
+            if sqlite3 t.sqlite "PRAGMA foreign_keys=ON; $q" 2>/dev/null; then echo "ACCEPTÉ À TORT : $q"; exit 1; fi
+          done
+      - name: PostgreSQL - schéma Hub, jeu d'essai, requêtes, tests négatifs
+        working-directory: documents/07-donnees
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f hub-schema-postgresql.sql
+          psql -v ON_ERROR_STOP=1 -q -f hub-jeu-essai-postgresql.sql
+          psql -v ON_ERROR_STOP=1 -f hub-requetes-postgresql.sql
+          psql -f hub-tests-negatifs-postgresql.sql 2>&1 | tee negatifs.log
+          test "$(grep -c ERROR negatifs.log)" -eq 8
+
   securite:
     name: Audit des dépendances
     runs-on: ubuntu-latest
