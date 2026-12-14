@@ -1,0 +1,647 @@
+{
+  "folders": {
+    ".": "Racine du dépôt : configuration du workspace Rust, consignes et passation.",
+    ".github": "Configuration GitHub.",
+    ".github/workflows": "Pipelines d'intégration continue (GitHub Actions).",
+    "app": "Application de bureau : front-end (ui) et back-end Tauri (src-tauri).",
+    "app/ui": "FRONT-END : interface HTML/CSS/JS exécutée dans la WebView (ou seule dans un navigateur, en mode démo).",
+    "app/src-tauri": "BACK-END de l'application : processus Rust Tauri qui reçoit les commandes de l'interface.",
+    "app/src-tauri/src": "Code Rust de l'application : point d'entrée, commandes, service.",
+    "app/src-tauri/capabilities": "Droits accordés à la fenêtre (sécurité Tauri : moindre privilège).",
+    "app/src-tauri/icons": "Icônes de l'application et des installateurs.",
+    "crates": "Bibliothèques Rust internes, réutilisables et testées indépendamment de l'application.",
+    "crates/dsdo-core": "Cœur MÉTIER sans dépendance au système : zones, règles, icônes, base SQLite.",
+    "crates/dsdo-core/src": "Modules du cœur métier.",
+    "crates/dsdo-core/sql": "Scripts SQL du modèle physique (MPD) de la base locale.",
+    "crates/dsdo-platform": "Couche SYSTÈME : accès aux écrans, fenêtres et icônes (Windows, simulé).",
+    "crates/dsdo-platform/src": "Implémentations du trait Desktop.",
+    "tests": "Tests automatisés hors Rust.",
+    "tests/e2e": "Tests de bout en bout de l'interface (Playwright).",
+    "tools": "Scripts d'outillage (génération des documents synchronisés avec le code).",
+    "tools/code_map": "Descriptions et parcours utilisés pour générer l'explorateur de code.",
+    "documents": "Toute la documentation du projet, dans l'ordre de la méthode agile.",
+    "documents/03-tableau-agile": "Tableau agile façon Trello (HTML/CSS/JS).",
+    "documents/04-wireframes": "Wireframes basse fidélité.",
+    "documents/05-maquettes": "Charte graphique et maquettes haute fidélité.",
+    "documents/05-maquettes/img": "Captures de l'interface réelle utilisées comme maquettes.",
+    "documents/06-prototype": "Prototype cliquable autonome.",
+    "documents/07-donnees": "Modélisation des données (MCD, MLD, MPD) et scripts SQL.",
+    "documents/15-explorateur-code": "Ce document explicatif interactif (généré depuis le code)."
+  },
+  "files": {
+    ".github/workflows/ci.yml": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, installateurs Windows, contrôle de synchronisation des documents générés.",
+    ".gitignore": "Fichiers à ne jamais versionner : compilation, bases locales, secrets (.env).",
+    "AGENTS.md": "Consignes pour toute personne ou IA qui reprend le dépôt (règles Git, tests, sécurité).",
+    "BILAN_BASCULE_HORS_LIMITE.md": "Document de passation : état exact du projet et prochaine action.",
+    "Cargo.lock": "Versions exactes de toutes les dépendances Rust (constructions reproductibles, audit).",
+    "Cargo.toml": "Workspace Rust : liste des crates et dépendances communes (serde, rusqlite…).",
+    "README.md": "Présentation du projet et liens vers la documentation.",
+    "rustfmt.toml": "Règles de formatage du code Rust.",
+    "app/src-tauri/Cargo.toml": "Dépendances de l'application : tauri, plugin de raccourcis globaux, dsdo-core, dsdo-platform.",
+    "app/src-tauri/build.rs": "Script de construction Tauri (génère le contexte et les ressources Windows).",
+    "app/src-tauri/capabilities/default.json": "Permissions minimales de la fenêtre principale (aucun accès fichiers/shell/HTTP).",
+    "app/src-tauri/icons/*": "Icône DSDO (générée), utilisée par la fenêtre et les installateurs.",
+    "app/src-tauri/src/lib.rs": "CONTRÔLEUR : déclare les 15 commandes appelées par l'interface, enregistre les raccourcis Ctrl+Alt+0..9, ouvre la base et choisit le bureau réel ou simulé.",
+    "app/src-tauri/src/main.rs": "Point d'entrée de l'exécutable : appelle run().",
+    "app/src-tauri/src/service.rs": "SERVICE (cas d'utilisation) : orchestre métier, base et système (ranger les fenêtres, placer la fenêtre active, ranger/restaurer les icônes).",
+    "app/src-tauri/tauri.conf.json": "Configuration Tauri : fenêtre, dossier de l'interface, politique de sécurité du contenu (CSP), installateurs.",
+    "app/ui/index.html": "Structure HTML de l'interface : en-tête profils, écrans, actions, onglets (zones, règles, historique).",
+    "app/ui/styles.css": "Styles : thème sombre, composants, contrastes conformes, mise en page responsive.",
+    "app/ui/app.js": "Logique de l'interface : chargement, éditeur de zones (souris/clavier), règles, historique, notifications.",
+    "app/ui/api.js": "Adaptateur d'accès au back-end : commandes Tauri dans l'application, simulateur dans un navigateur.",
+    "crates/dsdo-core/Cargo.toml": "Dépendances du cœur ; la persistance SQLite est une option (feature store).",
+    "crates/dsdo-core/sql/schema_v1.sql": "MPD SQLite : tables, contraintes (CHECK, clés étrangères, index unique partiel), index.",
+    "crates/dsdo-core/src/lib.rs": "Point d'entrée du cœur : déclare les modules.",
+    "crates/dsdo-core/src/geometry.rs": "Rectangles en pixels et en fractions d'écran ; conversion sans trou entre zones voisines.",
+    "crates/dsdo-core/src/model.rs": "Modèle métier : écran, zone, disposition, profil ; validation ; zone sous un point.",
+    "crates/dsdo-core/src/presets.rs": "Dispositions prédéfinies (colonnes, lignes, grilles, prioritaire).",
+    "crates/dsdo-core/src/rules.rs": "Règles de fenêtres (motif *, titre, priorité) et calcul du plan de déplacement.",
+    "crates/dsdo-core/src/icons.rs": "Catégories d'icônes, grille de cases, calcul du plan de rangement des icônes.",
+    "crates/dsdo-core/src/store.rs": "ACCÈS AUX DONNÉES : SQLite (profils, règles, instantanés, réglages), requêtes paramétrées et transactions.",
+    "crates/dsdo-platform/Cargo.toml": "Dépendances de la couche système : windows-sys (Win32) uniquement sous Windows.",
+    "crates/dsdo-platform/src/lib.rs": "Trait Desktop (interface système), application des plans, choix de l'implémentation native.",
+    "crates/dsdo-platform/src/windows.rs": "Implémentation Windows (Win32) : écrans, fenêtres, déplacement, icônes du bureau via explorer.exe.",
+    "crates/dsdo-platform/src/mock.rs": "Bureau simulé (2 écrans, 4 fenêtres, 11 icônes) pour les tests et le mode démo.",
+    "crates/dsdo-platform/src/desktop_dir.rs": "Retrouve le vrai fichier d'une icône (extension masquée, dossier ou fichier).",
+    "tests/e2e/ui_smoke.py": "Scénario utilisateur automatisé sur l'interface et le prototype (dont test anti-XSS).",
+    "tools/build_prototype.py": "Génère le prototype autonome à partir de app/ui.",
+    "tools/build_code_map.py": "Génère les données de l'explorateur de code en lisant le dépôt ; vérifie que tout est décrit et que les parcours existent toujours.",
+    "tools/code_map/descriptions.json": "Descriptions des dossiers/fichiers/documents et définition des parcours fléchés (vérifiés contre le code).",
+    "documents/README.md": "Index de la documentation et ordre de lecture.",
+    "documents/00-methode-agile.md": "Méthode agile suivie.",
+    "documents/01-analyse-des-besoins.md": "Analyse des besoins.",
+    "documents/02-cahier-des-charges.md": "Cahier des charges.",
+    "documents/03-tableau-agile/index.html": "Page du tableau agile.",
+    "documents/03-tableau-agile/board.css": "Styles du tableau agile.",
+    "documents/03-tableau-agile/board.js": "Logique du tableau agile (vues, glisser-déposer, édition, export).",
+    "documents/03-tableau-agile/data.js": "Données du tableau : backlog, sprints, cérémonies (à mettre à jour à chaque revue).",
+    "documents/04-wireframes/wireframes.html": "Wireframes annotés.",
+    "documents/05-maquettes/maquettes.html": "Charte et maquettes.",
+    "documents/05-maquettes/img/*": "Capture de l'interface réelle (générée par Playwright).",
+    "documents/06-prototype/README.md": "Notice du prototype.",
+    "documents/06-prototype/prototype-dsdo.html": "Prototype autonome (généré, ne pas modifier à la main).",
+    "documents/07-donnees/README.md": "Méthode Merise pas à pas : règles de gestion → MCD → MLD → MPD.",
+    "documents/07-donnees/jeu-essai-sqlite.sql": "Jeu d'essai de la base locale + contrôles qui doivent échouer.",
+    "documents/07-donnees/requetes-sqlite.sql": "Requêtes de référence sur la base locale.",
+    "documents/07-donnees/hub-schema-postgresql.sql": "MPD PostgreSQL du Hub (licences, postes, JSONB, rôles).",
+    "documents/07-donnees/hub-jeu-essai-postgresql.sql": "Jeu d'essai du Hub.",
+    "documents/07-donnees/hub-requetes-postgresql.sql": "Requêtes du Hub, dont requête dans un document JSON.",
+    "documents/07-donnees/hub-tests-negatifs-postgresql.sql": "Tests qui doivent être refusés par la base du Hub.",
+    "documents/08-architecture-technique.md": "Architecture technique.",
+    "documents/09-securite.md": "Sécurité.",
+    "documents/10-tests-et-recette.md": "Tests et recette.",
+    "documents/11-installation-deploiement.md": "Installation et déploiement.",
+    "documents/12-guide-pedagogique-developpeur.md": "Guide pédagogique.",
+    "documents/13-grille-competences-dwwm.md": "Grille DWWM.",
+    "documents/14-technical-overview-en.md": "Synthèse technique en anglais.",
+    "documents/15-explorateur-code/index.html": "Page de ce document interactif.",
+    "documents/15-explorateur-code/explorer.css": "Styles de l'explorateur.",
+    "documents/15-explorateur-code/explorer.js": "Logique : arbre, panneaux, liens d'utilisation, tracés fléchés animés.",
+    "documents/15-explorateur-code/data.js": "Données générées par tools/build_code_map.py (ne pas modifier à la main).",
+    "tests/e2e/explorer_smoke.py": "Scénario automatisé du document explicatif interactif (boîte de document, dossier, liens, tracé complet)."
+  },
+  "documents": [
+    {
+      "path": "documents/00-methode-agile.md",
+      "title": "00 · Méthode agile",
+      "what": "Le mode d'emploi de l'organisation du projet (Scrum adapté à un développeur seul).",
+      "contains": "Rôles, artefacts, les 16 étapes suivies avec leur état, estimation en points, user story modèle, convention Git.",
+      "use": "Savoir où l'on en est dans la méthode et comment enchaîner les étapes ; modèle pour tout nouveau projet.",
+      "when": "Au démarrage, puis à chaque sprint.",
+      "dwwm": "C2 (méthode agile), transversale communiquer"
+    },
+    {
+      "path": "documents/01-analyse-des-besoins.md",
+      "title": "01 · Analyse des besoins",
+      "what": "Ce que veulent les utilisateurs et pourquoi, sans parler de technique.",
+      "contains": "Méthode en 7 étapes, énoncé du problème, 3 personas, besoins, MoSCoW, cas d'utilisation, exigences non fonctionnelles.",
+      "use": "Point de départ du cahier des charges et du backlog.",
+      "when": "Sprint 0 (cadrage).",
+      "dwwm": "C2"
+    },
+    {
+      "path": "documents/02-cahier-des-charges.md",
+      "title": "02 · Cahier des charges",
+      "what": "La référence partagée de ce qu'il faut livrer.",
+      "contains": "Contexte, objectifs mesurables, périmètre, 13 exigences fonctionnelles avec critères d'acceptation, contraintes, choix techniques, planning, recette.",
+      "use": "Vérifier qu'une fonctionnalité est conforme ; base de la recette.",
+      "when": "Sprint 0, mis à jour à chaque changement de périmètre.",
+      "dwwm": "C2, C8"
+    },
+    {
+      "path": "documents/03-tableau-agile/index.html",
+      "title": "03 · Tableau agile",
+      "what": "Le tableau de bord vivant du projet, façon Trello.",
+      "contains": "Colonnes Backlog / À faire / En cours / En revue / Fait, 29 cartes avec preuves, vues Backlog, Sprints, Cérémonies, DoR/DoD.",
+      "use": "Suivre et planifier le travail, au quotidien.",
+      "when": "Tous les jours.",
+      "dwwm": "C1 (outils collaboratifs), C2"
+    },
+    {
+      "path": "documents/04-wireframes/wireframes.html",
+      "title": "04 · Wireframes",
+      "what": "Les plans des écrans en basse fidélité.",
+      "contains": "Enchaînement des écrans, 4 wireframes annotés, méthode de construction.",
+      "use": "Valider la structure avant de dessiner et coder.",
+      "when": "Sprint 0.",
+      "dwwm": "C2"
+    },
+    {
+      "path": "documents/05-maquettes/maquettes.html",
+      "title": "05 · Charte et maquettes",
+      "what": "L'apparence définitive de l'interface.",
+      "contains": "Couleurs, contrastes calculés (et la correction faite), typographie, composants, 6 écrans, accessibilité RGAA, éco-conception.",
+      "use": "Référence visuelle ; preuve de prise en compte de l'accessibilité.",
+      "when": "Sprint 0, puis à chaque évolution de l'interface.",
+      "dwwm": "C2, C3"
+    },
+    {
+      "path": "documents/06-prototype/prototype-dsdo.html",
+      "title": "06 · Prototype cliquable",
+      "what": "L'interface réelle, jouable dans un navigateur, sans installation.",
+      "contains": "Toutes les fonctions de l'interface avec un bureau simulé.",
+      "use": "Démontrer et faire tester sans Windows ; support de présentation.",
+      "when": "Revues de sprint, démonstrations.",
+      "dwwm": "C2, C4"
+    },
+    {
+      "path": "documents/07-donnees/README.md",
+      "title": "07 · Données (MCD, MLD, MPD)",
+      "what": "La conception de la base de données, expliquée pas à pas.",
+      "contains": "Règles de gestion, dictionnaire, dépendances, MCD, 4 règles de passage au MLD, normalisation, MPD, jeux d'essai, sauvegarde.",
+      "use": "Comprendre et faire évoluer la base ; modèle de démarche Merise.",
+      "when": "Sprint 0, puis à chaque changement de schéma.",
+      "dwwm": "C5, C6"
+    },
+    {
+      "path": "documents/08-architecture-technique.md",
+      "title": "08 · Architecture technique",
+      "what": "Comment le logiciel est découpé et pourquoi.",
+      "contains": "Couches, comparaison des technologies, diagrammes de classes et de séquences, points délicats, API du Hub.",
+      "use": "Se repérer dans le code ; justifier les choix.",
+      "when": "Avant de coder, puis à chaque choix structurant.",
+      "dwwm": "C7"
+    },
+    {
+      "path": "documents/09-securite.md",
+      "title": "09 · Sécurité",
+      "what": "La démarche de sécurité et sa mise en œuvre concrète.",
+      "contains": "Actifs, surface d'attaque, STRIDE, CSP expliquée, IPC, SQL, Rust unsafe, CI, RGPD, OWASP Top 10, veille.",
+      "use": "Vérifier qu'une fonctionnalité est sûre ; modèle pour tout projet web.",
+      "when": "En continu.",
+      "dwwm": "C3 à C8"
+    },
+    {
+      "path": "documents/10-tests-et-recette.md",
+      "title": "10 · Tests et recette",
+      "what": "Comment on prouve que tout fonctionne.",
+      "contains": "Pyramide des tests, inventaire des 33 tests Rust et du scénario d'interface, jeu d'essai, recette Windows R1-R12, résolution de problème.",
+      "use": "Lancer et compléter les tests ; dérouler la recette.",
+      "when": "À chaque fonctionnalité et avant chaque livraison.",
+      "dwwm": "C4, C6, C7, transversales"
+    },
+    {
+      "path": "documents/11-installation-deploiement.md",
+      "title": "11 · Installation et déploiement",
+      "what": "Comment installer, construire et publier DSDO.",
+      "contains": "Installation utilisateur, environnement de développement, CI/CD, publication d'une version, migrations, retour arrière, déploiement du Hub.",
+      "use": "Installer DSDO ; reprendre le développement ; publier.",
+      "when": "À chaque livraison.",
+      "dwwm": "C1, C8"
+    },
+    {
+      "path": "documents/12-guide-pedagogique-developpeur.md",
+      "title": "12 · Guide pédagogique",
+      "what": "Le modèle réutilisable pour toute votre activité de développeur.",
+      "contains": "14 phases (pourquoi, comment, livrable, pièges, exemple, check-list), compétences transversales, plan du dossier de projet DWWM.",
+      "use": "Conduire n'importe quel projet de A à Z ; préparer le titre DWWM.",
+      "when": "Toujours.",
+      "dwwm": "Toutes"
+    },
+    {
+      "path": "documents/13-grille-competences-dwwm.md",
+      "title": "13 · Grille DWWM",
+      "what": "La correspondance compétence par compétence avec le référentiel RNCP37674.",
+      "contains": "Critères reformulés, où ils sont expliqués, preuves DSDO, état honnête (réalisé / documenté / à faire), synthèse.",
+      "use": "Savoir ce qui est prouvé et ce qui reste à démontrer.",
+      "when": "Avant l'examen et à chaque sprint.",
+      "dwwm": "Toutes"
+    },
+    {
+      "path": "documents/14-technical-overview-en.md",
+      "title": "14 · Technical overview (EN)",
+      "what": "Synthèse technique en anglais.",
+      "contains": "Produit, architecture, construction, sécurité, déploiement, état.",
+      "use": "Communiquer avec une équipe anglophone ; compétence « anglais ».",
+      "when": "À chaque version.",
+      "dwwm": "Transversale communiquer, C8"
+    },
+    {
+      "path": "documents/15-explorateur-code/index.html",
+      "title": "15 · Explorateur interactif du code",
+      "what": "Ce document : la carte cliquable du projet.",
+      "contains": "Liste des documents, arborescence réelle, rôle de chaque fichier, où il est utilisé, parcours fléchés des fonctionnalités.",
+      "use": "Voir le chemin technique d'une fonctionnalité sans ouvrir le code.",
+      "when": "Pour comprendre, présenter ou reprendre le projet.",
+      "dwwm": "C7, C8, transversale communiquer"
+    }
+  ],
+  "flows": [
+    {
+      "id": "ranger-icones",
+      "title": "Ranger les icônes du bureau",
+      "desc": "Clic sur « Ranger les icônes » : sauvegarde des positions puis déplacement de chaque icône dans sa zone.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Clique sur « Ranger les icônes »"
+        },
+        {
+          "node": "app/ui/index.html",
+          "symbol": "arrangeIconsBtn",
+          "label": "Le bouton #arrangeIconsBtn est défini dans la page"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "\"arrange_icons\"",
+          "label": "Le gestionnaire de clic appelle call(\"arrange_icons\")"
+        },
+        {
+          "node": "app/ui/api.js",
+          "symbol": "tauri.invoke",
+          "label": "invoke() envoie la commande au processus Rust (IPC)"
+        },
+        {
+          "node": "app/src-tauri/src/lib.rs",
+          "symbol": "fn arrange_icons",
+          "label": "Commande Tauri arrange_icons : verrouille le service"
+        },
+        {
+          "node": "app/src-tauri/src/service.rs",
+          "symbol": "pub fn arrange_icons",
+          "label": "Cas d'utilisation : calculer, sauvegarder, appliquer"
+        },
+        {
+          "node": "crates/dsdo-platform/src/windows.rs",
+          "symbol": "fn desktop_icons",
+          "label": "Lit noms et positions des icônes dans explorer.exe"
+        },
+        {
+          "node": "@windows",
+          "label": "explorer.exe répond (ListView du bureau)"
+        },
+        {
+          "node": "crates/dsdo-core/src/icons.rs",
+          "symbol": "pub fn plan_icons",
+          "label": "Calcule la case cible de chaque icône (catégorie → zone)"
+        },
+        {
+          "node": "crates/dsdo-core/src/store.rs",
+          "symbol": "pub fn save_snapshot",
+          "label": "Enregistre l'instantané des positions actuelles (transaction)"
+        },
+        {
+          "node": "@sqlite",
+          "label": "Écriture dans dsdo.sqlite"
+        },
+        {
+          "node": "crates/dsdo-platform/src/lib.rs",
+          "symbol": "pub fn apply_icon_placements",
+          "label": "Applique le plan icône par icône (échecs non bloquants)"
+        },
+        {
+          "node": "crates/dsdo-platform/src/windows.rs",
+          "symbol": "SendMessageW(lv, LVM_SETITEMPOSITION32",
+          "label": "Place chaque icône (LVM_SETITEMPOSITION32)"
+        },
+        {
+          "node": "@windows",
+          "label": "Les icônes bougent sur le bureau"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "icône(s) rangée(s)",
+          "label": "Retour : notification « N icône(s) rangée(s) »"
+        },
+        {
+          "node": "@user",
+          "label": "Voit le résultat"
+        }
+      ]
+    },
+    {
+      "id": "raccourci-zone",
+      "title": "Ctrl+Alt+N : placer la fenêtre active",
+      "desc": "Un raccourci global place la fenêtre au premier plan dans la zone N de son écran.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Presse Ctrl+Alt+3"
+        },
+        {
+          "node": "@windows",
+          "label": "Windows transmet le raccourci global"
+        },
+        {
+          "node": "app/src-tauri/src/lib.rs",
+          "symbol": "with_handler",
+          "label": "Le plugin de raccourcis identifie le chiffre"
+        },
+        {
+          "node": "app/src-tauri/src/service.rs",
+          "symbol": "pub fn snap_foreground",
+          "label": "Cas d'utilisation snap_foreground(2)"
+        },
+        {
+          "node": "crates/dsdo-core/src/store.rs",
+          "symbol": "pub fn active_profile",
+          "label": "Charge le profil actif"
+        },
+        {
+          "node": "@sqlite",
+          "label": "Lecture dans dsdo.sqlite"
+        },
+        {
+          "node": "crates/dsdo-platform/src/windows.rs",
+          "symbol": "fn foreground_window",
+          "label": "Récupère la fenêtre active et son écran"
+        },
+        {
+          "node": "crates/dsdo-core/src/model.rs",
+          "symbol": "pub fn layout_for",
+          "label": "Trouve la disposition de cet écran"
+        },
+        {
+          "node": "crates/dsdo-core/src/geometry.rs",
+          "symbol": "pub fn to_pixels",
+          "label": "Convertit la zone en pixels (marge appliquée)"
+        },
+        {
+          "node": "crates/dsdo-platform/src/windows.rs",
+          "symbol": "let ok = SetWindowPos(",
+          "label": "Compense les bordures invisibles puis SetWindowPos"
+        },
+        {
+          "node": "@windows",
+          "label": "La fenêtre occupe la zone 3"
+        }
+      ]
+    },
+    {
+      "id": "ranger-fenetres",
+      "title": "Ranger toutes les fenêtres selon les règles",
+      "desc": "Bouton « Ranger les fenêtres » (ou Ctrl+Alt+0) : chaque fenêtre qui correspond à une règle va dans sa zone.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Clique sur « Ranger les fenêtres »"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "\"arrange_windows\"",
+          "label": "call(\"arrange_windows\", { snapUnmatched })"
+        },
+        {
+          "node": "app/ui/api.js",
+          "symbol": "tauri.invoke",
+          "label": "IPC vers Rust"
+        },
+        {
+          "node": "app/src-tauri/src/lib.rs",
+          "symbol": "fn arrange_windows",
+          "label": "Commande Tauri"
+        },
+        {
+          "node": "app/src-tauri/src/service.rs",
+          "symbol": "pub fn arrange_windows",
+          "label": "Charge profil + règles, lit écrans et fenêtres"
+        },
+        {
+          "node": "crates/dsdo-core/src/store.rs",
+          "symbol": "pub fn window_rules",
+          "label": "Règles triées par priorité (requête paramétrée)"
+        },
+        {
+          "node": "@sqlite",
+          "label": "Lecture dans dsdo.sqlite"
+        },
+        {
+          "node": "crates/dsdo-platform/src/windows.rs",
+          "symbol": "EnumWindows(Some(enum_window)",
+          "label": "Énumère les fenêtres visibles (EnumWindows)"
+        },
+        {
+          "node": "crates/dsdo-core/src/rules.rs",
+          "symbol": "pub fn plan_windows",
+          "label": "Calcule les déplacements (glob_match, priorité, écran cible)"
+        },
+        {
+          "node": "crates/dsdo-platform/src/lib.rs",
+          "symbol": "pub fn apply_window_moves",
+          "label": "Applique les déplacements"
+        },
+        {
+          "node": "@windows",
+          "label": "Les fenêtres se placent"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "fenêtre(s) rangée(s)",
+          "label": "Notification du résultat"
+        },
+        {
+          "node": "@user",
+          "label": "Voit le résultat"
+        }
+      ]
+    },
+    {
+      "id": "enregistrer-disposition",
+      "title": "Enregistrer une disposition de zones",
+      "desc": "Après avoir dessiné ses zones, l'utilisateur clique « Enregistrer » : validation puis écriture transactionnelle.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Clique sur « Enregistrer »"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "\"save_profile\"",
+          "label": "Assemble le profil et appelle save_profile"
+        },
+        {
+          "node": "app/ui/api.js",
+          "symbol": "tauri.invoke",
+          "label": "IPC vers Rust (JSON → types Rust stricts)"
+        },
+        {
+          "node": "app/src-tauri/src/lib.rs",
+          "symbol": "fn save_profile",
+          "label": "Commande Tauri"
+        },
+        {
+          "node": "app/src-tauri/src/service.rs",
+          "symbol": "pub fn save_profile",
+          "label": "Service"
+        },
+        {
+          "node": "crates/dsdo-core/src/model.rs",
+          "symbol": "pub fn validate",
+          "label": "Validation métier (zones dans l'écran, couleurs, nombre)"
+        },
+        {
+          "node": "crates/dsdo-core/src/store.rs",
+          "symbol": "pub fn save_profile",
+          "label": "Transaction : profil, dispositions, zones"
+        },
+        {
+          "node": "crates/dsdo-core/sql/schema_v1.sql",
+          "symbol": "CHECK (x + w <= 1.000001",
+          "label": "Contraintes SQL : deuxième barrière"
+        },
+        {
+          "node": "@sqlite",
+          "label": "Écriture dans dsdo.sqlite"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "Disposition enregistrée",
+          "label": "Notification « Disposition enregistrée »"
+        },
+        {
+          "node": "@user",
+          "label": "Voit la confirmation"
+        }
+      ]
+    },
+    {
+      "id": "demarrage",
+      "title": "Démarrage de l'application",
+      "desc": "Ce qui se passe entre le double-clic et l'affichage des zones.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Lance DSDO"
+        },
+        {
+          "node": "app/src-tauri/src/main.rs",
+          "symbol": "dsdo_app_lib::run",
+          "label": "Point d'entrée"
+        },
+        {
+          "node": "app/src-tauri/tauri.conf.json",
+          "symbol": "\"csp\"",
+          "label": "Configuration : fenêtre, CSP, dossier ui"
+        },
+        {
+          "node": "app/src-tauri/capabilities/default.json",
+          "symbol": "core:default",
+          "label": "Droits minimaux de la fenêtre"
+        },
+        {
+          "node": "app/src-tauri/src/lib.rs",
+          "symbol": "Store::open",
+          "label": "setup : ouvre la base, choisit le bureau, raccourcis"
+        },
+        {
+          "node": "crates/dsdo-core/src/store.rs",
+          "symbol": "fn init",
+          "label": "Applique le schéma si base neuve, refuse une base trop récente"
+        },
+        {
+          "node": "crates/dsdo-core/sql/schema_v1.sql",
+          "symbol": "CREATE TABLE IF NOT EXISTS profile",
+          "label": "Création des tables"
+        },
+        {
+          "node": "@sqlite",
+          "label": "dsdo.sqlite créé ou ouvert"
+        },
+        {
+          "node": "app/src-tauri/src/service.rs",
+          "symbol": "pub fn ensure_default_profile",
+          "label": "Premier lancement : profil « Par défaut »"
+        },
+        {
+          "node": "app/ui/index.html",
+          "symbol": "app.js",
+          "label": "La WebView charge la page et ses scripts"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "\"overview\"",
+          "label": "refresh() demande overview (écrans, profils, préréglages)"
+        },
+        {
+          "node": "crates/dsdo-platform/src/windows.rs",
+          "symbol": "EnumDisplayMonitors(null_mut()",
+          "label": "Détection des écrans"
+        },
+        {
+          "node": "app/ui/app.js",
+          "symbol": "function renderScreen",
+          "label": "Affiche les zones de l'écran principal"
+        },
+        {
+          "node": "@user",
+          "label": "Voit ses écrans et ses zones"
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "title": "Un push déclenche la CI",
+      "desc": "Chemin d'une modification du développeur jusqu'aux installateurs.",
+      "steps": [
+        {
+          "node": "@user",
+          "label": "Le développeur pousse un commit"
+        },
+        {
+          "node": ".github/workflows/ci.yml",
+          "symbol": "qualite-linux",
+          "label": "GitHub Actions lance les jobs"
+        },
+        {
+          "node": "Cargo.toml",
+          "symbol": "[workspace]",
+          "label": "cargo fmt / clippy / test sur tout le workspace"
+        },
+        {
+          "node": "tests/e2e/ui_smoke.py",
+          "symbol": "sync_playwright",
+          "label": "Scénario d'interface (app/ui et prototype)"
+        },
+        {
+          "node": "tools/build_prototype.py",
+          "symbol": "OUT.write_text",
+          "label": "Le prototype doit être à jour"
+        },
+        {
+          "node": "tools/build_code_map.py",
+          "symbol": "--check",
+          "label": "Cet explorateur doit être à jour et ses parcours valides"
+        },
+        {
+          "node": "documents/07-donnees/hub-schema-postgresql.sql",
+          "symbol": "CREATE SCHEMA",
+          "label": "Scripts SQL sur PostgreSQL 16"
+        },
+        {
+          "node": "Cargo.lock",
+          "symbol": "libsqlite3-sys",
+          "label": "cargo audit sur les versions exactes"
+        },
+        {
+          "node": "app/src-tauri/tauri.conf.json",
+          "symbol": "\"nsis\"",
+          "label": "Construction des installateurs MSI et NSIS"
+        },
+        {
+          "node": "@user",
+          "label": "Artefacts téléchargeables, CI verte ou rouge"
+        }
+      ]
+    }
+  ]
+}

@@ -22,5 +22,6 @@
 | 12 | [Guide pédagogique](12-guide-pedagogique-developpeur.md) | Modèle réutilisable : 14 phases, pourquoi/comment/pièges/check-lists | Markdown |
 | 13 | [Grille DWWM](13-grille-competences-dwwm.md) | Correspondance compétence par compétence avec preuves et état | Markdown |
 | 14 | [Technical overview (EN)](14-technical-overview-en.md) | Synthèse en anglais | Markdown |
+| 15 | [**Document explicatif interactif**](15-explorateur-code/index.html) | ① Boîte explicative de chaque document ; ② arborescence réelle du dépôt, rôle de chaque fichier, « utilisé par / utilise », **tracés fléchés** des fonctionnalités de l'utilisateur jusqu'au système. Généré depuis le code par `tools/build_code_map.py`, vérifié en CI | HTML/CSS/JS |
 
 Les fichiers HTML s'ouvrent directement dans un navigateur (double-clic), sans connexion. Les diagrammes Mermaid s'affichent sur GitHub.

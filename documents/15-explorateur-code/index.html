@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSDO - Document explicatif interactif</title>
+  <link rel="stylesheet" href="explorer.css">
+  <script src="data.js" defer></script>
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header>
+    <h1>DSDO · Document explicatif interactif</h1>
+    <nav role="tablist" aria-label="Parties">
+      <button role="tab" id="t-docs" aria-controls="p-docs" aria-selected="true">① Documents du projet</button>
+      <button role="tab" id="t-code" aria-controls="p-code" aria-selected="false">② Explorateur du code</button>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="p-docs" role="tabpanel" aria-labelledby="t-docs">
+      <p class="intro">Cliquez sur un document pour savoir <strong>ce qu'il est</strong>, ce qu'il contient et à quoi il sert.</p>
+      <ul id="docList" class="doc-list"></ul>
+    </section>
+
+    <section id="p-code" role="tabpanel" aria-labelledby="t-code" hidden>
+      <p class="intro">Arborescence <strong>réelle</strong> du dépôt (générée depuis le code). Cliquez un <strong>dossier</strong> pour lister ses fichiers et voir où il est utilisé ; cliquez un <strong>fichier</strong> pour voir son rôle, qui l'utilise (bleu) et ce qu'il utilise (vert). Le badge <strong>↯</strong> d'un fichier, ou les boutons « Parcours fléchés », lancent le <strong>tracé fléché</strong> (rouge) d'une fonctionnalité, étape par étape, de l'utilisateur jusqu'au système et retour.</p>
+      <div class="explorer">
+        <div class="tree-pane">
+          <label class="search">Filtrer <input id="filter" type="search" placeholder="store, app.js…"></label>
+          <div id="treeWrap" class="tree-wrap">
+            <ul id="tree" class="tree" role="tree" aria-label="Arborescence du dépôt"></ul>
+            <svg id="arrows" class="arrows" aria-hidden="true">
+              <defs>
+                <marker id="mk-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-flow"/></marker>
+                <marker id="mk-use" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-use"/></marker>
+                <marker id="mk-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-dep"/></marker>
+              </defs>
+            </svg>
+          </div>
+          <p class="legend"><span class="lg flow"></span> tracé du parcours <span class="lg use"></span> utilisé par <span class="lg dep"></span> utilise</p>
+        </div>
+        <div class="info-pane">
+          <div id="details" class="card" aria-live="polite"><p>Sélectionnez un dossier ou un fichier.</p></div>
+          <div class="card">
+            <h2>Parcours fléchés</h2>
+            <div id="flowList" class="flow-list"></div>
+            <div class="player">
+              <button id="prev" type="button" aria-label="Étape précédente">◀</button>
+              <button id="play" type="button">▶ Lancer</button>
+              <button id="next" type="button" aria-label="Étape suivante">▶</button>
+              <label>Vitesse <select id="speed"><option value="2600">lente</option><option value="1600" selected>normale</option><option value="900">rapide</option></select></label>
+            </div>
+            <ol id="steps" class="steps"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="docDlg" aria-labelledby="docTitle">
+    <h2 id="docTitle"></h2>
+    <p class="box-lead">Ce document est : <strong id="docWhat"></strong></p>
+    <dl>
+      <dt>Ce qu'il contient</dt><dd id="docContains"></dd>
+      <dt>À quoi il sert</dt><dd id="docUse"></dd>
+      <dt>Quand l'utiliser</dt><dd id="docWhen"></dd>
+      <dt>Compétences DWWM</dt><dd id="docDwwm"></dd>
+      <dt>Fichier</dt><dd><code id="docPath"></code></dd>
+    </dl>
+    <div class="dlg-actions">
+      <a id="docOpen" class="btn primary" target="_blank" rel="noopener">Ouvrir le document</a>
+      <button id="docLocate" type="button" class="btn">Voir dans l'arborescence</button>
+      <button id="docClose" type="button" class="btn">Fermer</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -35,6 +35,7 @@ window.BOARD_DATA = {
     { id: "US-01", epic: "E0", sprint: "S0", col: "done", pts: 3, title: "Cahier des charges", story: "En tant que PO, je veux un cahier des charges afin d'avoir une référence partagée.", ac: ["EF avec critères Given/When/Then", "ENF", "Planning"], proof: "documents/02-cahier-des-charges.md" },
     { id: "US-02", epic: "E0", sprint: "S0", col: "done", pts: 5, title: "Wireframes, maquettes, prototype", story: "En tant qu'utilisateur, je veux voir l'interface avant le code afin de la valider.", ac: ["Wireframes 4 écrans", "Charte graphique", "Prototype cliquable"], proof: "documents/04-wireframes, 05-maquettes, 06-prototype" },
     { id: "US-03", epic: "E0", sprint: "S0", col: "done", pts: 5, title: "MCD, MLD, MPD", story: "En tant que développeur, je veux un modèle de données validé afin de coder la persistance.", ac: ["Règles de gestion", "Dictionnaire", "Script SQL"], proof: "documents/07-donnees" },
+    { id: "US-05", epic: "E0", sprint: "S0", col: "done", pts: 5, title: "Document explicatif interactif (go_doc_exp_int)", story: "En tant que développeur ou jury, je veux voir le chemin technique d'une fonctionnalité sans ouvrir le code.", ac: ["Boîte explicative par document", "Arborescence réelle, rôles, utilisé par / utilise", "Tracés fléchés animés", "Synchronisé avec le code (vérifié en CI)"], proof: "documents/15-explorateur-code, tools/build_code_map.py, tests/e2e/explorer_smoke.py" },
     { id: "US-04", epic: "E4", sprint: "S0", col: "done", pts: 3, title: "Dépôt, branches, CI GitHub Actions", story: "En tant que développeur, je veux une CI afin de détecter les régressions.", ac: ["fmt + clippy + tests Linux/Windows", "Test d'interface", "cargo audit"], proof: ".github/workflows/ci.yml" },
     // ---- Sprint 1
     { id: "US-10", epic: "E1", sprint: "S1", col: "done", pts: 3, title: "Géométrie des zones (fractions → pixels)", story: "En tant qu'utilisateur, je veux que mes zones s'adaptent à toute résolution.", ac: ["Zones adjacentes sans trou d'1 px", "Écrans à coordonnées négatives"], proof: "crates/dsdo-core/src/geometry.rs (5 tests)" },
@@ -67,6 +68,7 @@ window.BOARD_DATA = {
     { date: "2026-12-14", type: "Sprint planning S0+S1", note: "Objectifs fixés depuis l'analyse ; vélocité inconnue, engagement prudent." },
     { date: "2026-12-14", type: "Revue S1", note: "Cœur livré, 26 tests verts. Démo via tests." },
     { date: "2026-12-14", type: "Incident CI", note: "cargo audit : RUSTSEC-2026-0459 (SQLite) → mise à jour rusqlite 0.44, job vert." },
+    { date: "2026-12-14", type: "Demande du PO", note: "Schéma papier du document explicatif interactif validé (go_doc_exp_int) → US-05 ajoutée et réalisée." },
     { date: "2026-12-14", type: "Rétrospective S1", note: "+ CI dès le départ. - Pas de PC Windows pour tester : prévoir recette manuelle (US-26)." }
   ]
 };
