@@ -10,8 +10,10 @@ Découpez vos écrans en zones, rangez automatiquement vos fenêtres et classez 
 - **État et reprise** : [`BILAN_BASCULE_HORS_LIMITE.md`](BILAN_BASCULE_HORS_LIMITE.md) · **Consignes** : [`AGENTS.md`](AGENTS.md).
 
 ```bash
-cargo test --workspace     # 33 tests
+cargo test --workspace     # 43 tests (+ parcours PostgreSQL du Hub : voir hub/README.md)
 cd app && npx @tauri-apps/cli@2 dev
 ```
+
+**DSDO Hub** (`hub/`, en revue, non déployé) : site et API REST pour les comptes, licences et profils synchronisés. `docker compose up --build` après avoir créé `.env` depuis `hub/env.exemple`.
 
 Fonctions : éditeur de zones (souris et clavier), préréglages, profils, règles par application, raccourcis Ctrl+Alt+1…9 / Ctrl+Alt+0, rangement des icônes par catégorie avec aperçu, historique et restauration.

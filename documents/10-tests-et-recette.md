@@ -24,16 +24,22 @@
 | Intégration | `dsdo-platform` (`mock.rs`, `desktop_dir.rs`) | 3 | Rangement complet fenêtres + icônes sur bureau simulé, **idempotence**, échecs non bloquants, extensions masquées |
 | Intégration | `app/src-tauri/src/service.rs` | 3 | Premier lancement, rangement puis **restauration exacte**, raccourcis/zones inexistantes |
 | Bout en bout | `tests/e2e/ui_smoke.py` | 1 scénario (≈ 20 vérifications) | Chargement, préréglage, zone ajoutée/renommée/déplacée au clavier, enregistrement persistant, règle vide refusée, aperçu et rangement des icônes, historique, profils, **anti-XSS**, aucune erreur JavaScript |
+| Unitaire | `hub/src/` (`config`, `security`, `validation`) | 10 | Secrets obligatoires, Argon2id, jetons (falsification, `alg: none`, expiration), e-mails, mots de passe, documents de profil validés par `dsdo-core` |
+| Intégration | `hub/tests/api_postgres.rs` (PostgreSQL 16 réel, compte `hub_app`) | 1 parcours (≈ 70 vérifications) | Inscription, connexion, 429, en-têtes, licences (409, 404 d'autrui), vérification de clé, profils (428, 412, 413), JSONB, export et suppression RGPD, **moindre privilège** |
+| Bout en bout | `tests/e2e/hub_smoke.py` | 1 scénario | Site du Hub dans Chrome avec l'API et la base réelles : inscription, connexion, licences, onglets au clavier, profils, export, **mobile 375 px**, suppression, pages légales |
+| Bout en bout | `tests/e2e/board_smoke.py`, `explorer_smoke.py` | 2 scénarios | Tableau agile (toutes les cartes) ; document explicatif (parcours du Hub compris) |
 | Données | `documents/07-donnees/*.sql` | 6 + 8 tests négatifs | Schémas, jeux d'essai, requêtes, refus des données invalides et des droits non accordés |
 | Sécurité | `cargo audit` | - | Aucune vulnérabilité connue dans les dépendances |
 | Qualité | `cargo fmt --check`, `cargo clippy -D warnings` | - | Format et analyse statique, Linux **et** Windows |
 
-**Total Rust : 33 tests** (27 + 3 + 3), tous verts en local le 14/12/2026 et en CI (Linux et Windows).
+**Total Rust : 43 tests unitaires et d'intégration** (27 cœur + 3 plateforme + 3 application + 10 Hub) **+ 1 parcours PostgreSQL** marqué `#[ignore]` (il a besoin d'un serveur PostgreSQL : la CI le lance avec `--include-ignored` dans le job « Hub web »). Tous verts en local le 14/12/2026.
 
 Commandes :
 ```bash
 cargo test --workspace                       # tests Rust
 python tests/e2e/ui_smoke.py <chemin-chrome> # interface (pip install playwright)
+cargo test -p dsdo-hub -- --include-ignored  # + parcours PostgreSQL (HUB_TEST_ADMIN_URL)
+python tests/e2e/hub_smoke.py <chemin-chrome> # site du Hub (serveur lancé, voir hub/README.md)
 cargo audit                                  # vulnérabilités
 ```
 
@@ -78,3 +84,13 @@ Prérequis : PC Windows 11 64 bits avec 2 écrans si possible ; installateur iss
 5. **Vérifier** que tous les tests passent (non-régression), puis documenter.
 
 Exemples réels du 14/12/2026 : contrainte SQL manquante (07 étape 7), fonction PostgreSQL dépendante du `search_path`, contraste insuffisant du bouton principal (05), rejets de promesse non gérés dans l'interface détectés par le test de bout en bout (corrigés par la fonction `guard()` de `app.js`), champs `form.id`/`form.title` masqués par les attributs du formulaire dans le tableau agile (corrigés par `elements.namedItem`).
+
+Exemples réels du sprint 5 (Hub) :
+
+| Symptôme | Hypothèse vérifiée | Correction et test ajouté |
+|---|---|---|
+| `cargo audit` échouerait avec la bibliothèque JWT courante | Elle embarque RSA, sujet à l'avis RUSTSEC-2023-0071 non corrigé | Jeton HS256 écrit au plus juste dans `security.rs`, chaque refus testé (`token_refusals`) |
+| Le test PostgreSQL échoue : « DROP DATABASE cannot run inside a transaction block » | Plusieurs ordres envoyés d'un bloc sont exécutés dans une même transaction implicite | Deux appels séparés (`fresh_database`) |
+| Clé étrangère violée en insérant la licence de l'utilisateur 2 | L'inscription en double (refusée) a quand même consommé l'identifiant 2 de la séquence | Le jeu de test retrouve les utilisateurs par e-mail, jamais par un identifiant supposé |
+| Sur la capture d'écran, les formulaires de connexion restent visibles une fois connecté | `display: grid` de `.two-cols` l'emporte sur l'attribut `hidden` | Règle `[hidden] { display: none !important; }` ; `hub_smoke.py` vérifie maintenant que le bloc est masqué |
+| Construction Docker impossible dans l'environnement de développement isolé | Proxy TLS de l'environnement inconnu du conteneur (problème local, pas du projet) | Vérification locale avec dépendances pré-téléchargées (`cargo vendor`) ; la CI GitHub construit l'image normalement |

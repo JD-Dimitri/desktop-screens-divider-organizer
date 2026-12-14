@@ -64,6 +64,8 @@ jobs:
           python tools/build_prototype.py
           git diff --exit-code documents/06-prototype/
           DSDO_UI=documents/06-prototype/prototype-dsdo.html python tests/e2e/ui_smoke.py "$(which google-chrome)"
+      - name: Le tableau agile affiche toutes les cartes
+        run: python tests/e2e/board_smoke.py "$(which google-chrome)"
       - name: Le document explicatif interactif est synchronisé avec le code et fonctionne
         run: |
           python tools/build_code_map.py --check

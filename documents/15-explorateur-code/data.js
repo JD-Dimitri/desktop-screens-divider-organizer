@@ -46,7 +46,7 @@ window.CODE_MAP = {
    "when": "Sprint 0, mis à jour à chaque changement de périmètre."
   },
   {
-   "contains": "Colonnes Backlog / À faire / En cours / En revue / Fait, 29 cartes avec preuves, vues Backlog, Sprints, Cérémonies, DoR/DoD.",
+   "contains": "Colonnes Backlog / À faire / En cours / En revue / Fait, 34 cartes avec preuves, vues Backlog, Sprints, Cérémonies, DoR/DoD.",
    "dwwm": "C1 (outils collaboratifs), C2",
    "path": "documents/03-tableau-agile/index.html",
    "title": "03 · Tableau agile",
@@ -222,6 +222,12 @@ window.CODE_MAP = {
    "detail": "",
    "from": ".github/workflows/ci.yml",
    "kind": "mentionne",
+   "to": "tests/e2e/board_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": ".github/workflows/ci.yml",
+   "kind": "mentionne",
    "to": "tests/e2e/explorer_smoke.py"
   },
   {
@@ -276,7 +282,19 @@ window.CODE_MAP = {
    "detail": "",
    "from": "AGENTS.md",
    "kind": "mentionne",
+   "to": "hub/env.exemple"
+  },
+  {
+   "detail": "",
+   "from": "AGENTS.md",
+   "kind": "mentionne",
    "to": "tests/e2e"
+  },
+  {
+   "detail": "",
+   "from": "AGENTS.md",
+   "kind": "mentionne",
+   "to": "tests/e2e/hub_smoke.py"
   },
   {
    "detail": "",
@@ -288,7 +306,25 @@ window.CODE_MAP = {
    "detail": "",
    "from": "AGENTS.md",
    "kind": "mentionne",
+   "to": "tools/build_code_map.py"
+  },
+  {
+   "detail": "",
+   "from": "AGENTS.md",
+   "kind": "mentionne",
    "to": "tools/build_prototype.py"
+  },
+  {
+   "detail": "",
+   "from": "AGENTS.md",
+   "kind": "mentionne",
+   "to": "tools/code_map"
+  },
+  {
+   "detail": "",
+   "from": "AGENTS.md",
+   "kind": "mentionne",
+   "to": "tools/code_map/descriptions.json"
   },
   {
    "detail": "",
@@ -318,7 +354,37 @@ window.CODE_MAP = {
    "detail": "",
    "from": "BILAN_BASCULE_HORS_LIMITE.md",
    "kind": "mentionne",
-   "to": "documents/10-tests-et-recette.md"
+   "to": "documents/08-architecture-technique.md"
+  },
+  {
+   "detail": "",
+   "from": "BILAN_BASCULE_HORS_LIMITE.md",
+   "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": "BILAN_BASCULE_HORS_LIMITE.md",
+   "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "BILAN_BASCULE_HORS_LIMITE.md",
+   "kind": "mentionne",
+   "to": "hub/env.exemple"
+  },
+  {
+   "detail": "",
+   "from": "BILAN_BASCULE_HORS_LIMITE.md",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
+  },
+  {
+   "detail": "",
+   "from": "BILAN_BASCULE_HORS_LIMITE.md",
+   "kind": "mentionne",
+   "to": "hub/web"
   },
   {
    "detail": "",
@@ -330,25 +396,7 @@ window.CODE_MAP = {
    "detail": "",
    "from": "BILAN_BASCULE_HORS_LIMITE.md",
    "kind": "mentionne",
-   "to": "tests/e2e/explorer_smoke.py"
-  },
-  {
-   "detail": "",
-   "from": "BILAN_BASCULE_HORS_LIMITE.md",
-   "kind": "mentionne",
-   "to": "tests/e2e/ui_smoke.py"
-  },
-  {
-   "detail": "",
-   "from": "BILAN_BASCULE_HORS_LIMITE.md",
-   "kind": "mentionne",
-   "to": "tools/build_code_map.py"
-  },
-  {
-   "detail": "",
-   "from": "BILAN_BASCULE_HORS_LIMITE.md",
-   "kind": "mentionne",
-   "to": "tools/build_prototype.py"
+   "to": "tests/e2e/hub_smoke.py"
   },
   {
    "detail": "",
@@ -391,6 +439,18 @@ window.CODE_MAP = {
    "from": "README.md",
    "kind": "mentionne",
    "to": "documents/README.md"
+  },
+  {
+   "detail": "",
+   "from": "README.md",
+   "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "README.md",
+   "kind": "mentionne",
+   "to": "hub/env.exemple"
   },
   {
    "detail": "",
@@ -1068,6 +1128,72 @@ window.CODE_MAP = {
    "detail": "",
    "from": "documents/03-tableau-agile/data.js",
    "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/src"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/src/routes"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/src/routes/auth.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/src/routes/licences.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/src/routes/profils.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/src/security.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/tests"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/tests/api_postgres.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "hub/web"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
    "to": "tests/e2e"
   },
   {
@@ -1075,6 +1201,12 @@ window.CODE_MAP = {
    "from": "documents/03-tableau-agile/data.js",
    "kind": "mentionne",
    "to": "tests/e2e/explorer_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": "documents/03-tableau-agile/data.js",
+   "kind": "mentionne",
+   "to": "tests/e2e/hub_smoke.py"
   },
   {
    "detail": "",
@@ -1216,6 +1348,18 @@ window.CODE_MAP = {
   },
   {
    "detail": "",
+   "from": "documents/07-donnees/README.md",
+   "kind": "mentionne",
+   "to": "hub/tests"
+  },
+  {
+   "detail": "",
+   "from": "documents/07-donnees/README.md",
+   "kind": "mentionne",
+   "to": "hub/tests/api_postgres.rs"
+  },
+  {
+   "detail": "",
    "from": "documents/07-donnees/jeu-essai-sqlite.sql",
    "kind": "mentionne",
    "to": "crates/dsdo-core"
@@ -1267,6 +1411,18 @@ window.CODE_MAP = {
    "from": "documents/08-architecture-technique.md",
    "kind": "mentionne",
    "to": "crates/dsdo-platform"
+  },
+  {
+   "detail": "",
+   "from": "documents/08-architecture-technique.md",
+   "kind": "mentionne",
+   "to": "documents/15-explorateur-code"
+  },
+  {
+   "detail": "",
+   "from": "documents/08-architecture-technique.md",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
   },
   {
    "detail": "",
@@ -1338,6 +1494,42 @@ window.CODE_MAP = {
    "detail": "",
    "from": "documents/09-securite.md",
    "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": "documents/09-securite.md",
+   "kind": "mentionne",
+   "to": "hub/src"
+  },
+  {
+   "detail": "",
+   "from": "documents/09-securite.md",
+   "kind": "mentionne",
+   "to": "hub/src/security.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/09-securite.md",
+   "kind": "mentionne",
+   "to": "hub/web"
+  },
+  {
+   "detail": "",
+   "from": "documents/09-securite.md",
+   "kind": "mentionne",
+   "to": "hub/web/confidentialite.html"
+  },
+  {
+   "detail": "",
+   "from": "documents/09-securite.md",
+   "kind": "mentionne",
+   "to": "hub/web/hub.js"
+  },
+  {
+   "detail": "",
+   "from": "documents/09-securite.md",
+   "kind": "mentionne",
    "to": "tests/e2e"
   },
   {
@@ -1392,7 +1584,43 @@ window.CODE_MAP = {
    "detail": "",
    "from": "documents/10-tests-et-recette.md",
    "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "documents/10-tests-et-recette.md",
+   "kind": "mentionne",
+   "to": "hub/src"
+  },
+  {
+   "detail": "",
+   "from": "documents/10-tests-et-recette.md",
+   "kind": "mentionne",
+   "to": "hub/tests"
+  },
+  {
+   "detail": "",
+   "from": "documents/10-tests-et-recette.md",
+   "kind": "mentionne",
+   "to": "hub/tests/api_postgres.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/10-tests-et-recette.md",
+   "kind": "mentionne",
    "to": "tests/e2e"
+  },
+  {
+   "detail": "",
+   "from": "documents/10-tests-et-recette.md",
+   "kind": "mentionne",
+   "to": "tests/e2e/board_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": "documents/10-tests-et-recette.md",
+   "kind": "mentionne",
+   "to": "tests/e2e/hub_smoke.py"
   },
   {
    "detail": "",
@@ -1452,6 +1680,42 @@ window.CODE_MAP = {
    "detail": "",
    "from": "documents/11-installation-deploiement.md",
    "kind": "mentionne",
+   "to": "documents/07-donnees"
+  },
+  {
+   "detail": "",
+   "from": "documents/11-installation-deploiement.md",
+   "kind": "mentionne",
+   "to": "documents/07-donnees/hub-schema-postgresql.sql"
+  },
+  {
+   "detail": "",
+   "from": "documents/11-installation-deploiement.md",
+   "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "documents/11-installation-deploiement.md",
+   "kind": "mentionne",
+   "to": "hub/docker"
+  },
+  {
+   "detail": "",
+   "from": "documents/11-installation-deploiement.md",
+   "kind": "mentionne",
+   "to": "hub/docker/02-mot-de-passe-hub-app.sh"
+  },
+  {
+   "detail": "",
+   "from": "documents/11-installation-deploiement.md",
+   "kind": "mentionne",
+   "to": "hub/env.exemple"
+  },
+  {
+   "detail": "",
+   "from": "documents/11-installation-deploiement.md",
+   "kind": "mentionne",
    "to": "tools/build_prototype.py"
   },
   {
@@ -1504,6 +1768,42 @@ window.CODE_MAP = {
   },
   {
    "detail": "",
+   "from": "documents/13-grille-competences-dwwm.md",
+   "kind": "mentionne",
+   "to": "hub/Dockerfile"
+  },
+  {
+   "detail": "",
+   "from": "documents/13-grille-competences-dwwm.md",
+   "kind": "mentionne",
+   "to": "hub/src"
+  },
+  {
+   "detail": "",
+   "from": "documents/13-grille-competences-dwwm.md",
+   "kind": "mentionne",
+   "to": "hub/src/routes"
+  },
+  {
+   "detail": "",
+   "from": "documents/13-grille-competences-dwwm.md",
+   "kind": "mentionne",
+   "to": "hub/src/routes/profils.rs"
+  },
+  {
+   "detail": "",
+   "from": "documents/13-grille-competences-dwwm.md",
+   "kind": "mentionne",
+   "to": "hub/web"
+  },
+  {
+   "detail": "",
+   "from": "documents/13-grille-competences-dwwm.md",
+   "kind": "mentionne",
+   "to": "hub/web/hub.js"
+  },
+  {
+   "detail": "",
    "from": "documents/14-technical-overview-en.md",
    "kind": "mentionne",
    "to": "app/src-tauri"
@@ -1525,6 +1825,12 @@ window.CODE_MAP = {
    "from": "documents/14-technical-overview-en.md",
    "kind": "mentionne",
    "to": "crates/dsdo-platform"
+  },
+  {
+   "detail": "",
+   "from": "documents/14-technical-overview-en.md",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
   },
   {
    "detail": "",
@@ -1567,6 +1873,18 @@ window.CODE_MAP = {
    "from": "documents/15-explorateur-code/index.html",
    "kind": "charge",
    "to": "documents/15-explorateur-code/explorer.js"
+  },
+  {
+   "detail": "",
+   "from": "documents/README.md",
+   "kind": "mentionne",
+   "to": "hub/README.md"
+  },
+  {
+   "detail": "",
+   "from": "documents/README.md",
+   "kind": "mentionne",
+   "to": "hub/openapi.yaml"
   },
   {
    "detail": "",
@@ -1795,6 +2113,18 @@ window.CODE_MAP = {
    "from": "hub/web/mentions-legales.html",
    "kind": "charge",
    "to": "hub/web/index.html"
+  },
+  {
+   "detail": "",
+   "from": "tests/e2e/board_smoke.py",
+   "kind": "mentionne",
+   "to": "documents/03-tableau-agile"
+  },
+  {
+   "detail": "",
+   "from": "tests/e2e/board_smoke.py",
+   "kind": "mentionne",
+   "to": "tests/e2e"
   },
   {
    "detail": "",
@@ -2568,6 +2898,12 @@ window.CODE_MAP = {
    "detail": "",
    "from": "tools/code_map/descriptions.json",
    "kind": "mentionne",
+   "to": "tests/e2e/board_smoke.py"
+  },
+  {
+   "detail": "",
+   "from": "tools/code_map/descriptions.json",
+   "kind": "mentionne",
    "to": "tests/e2e/explorer_smoke.py"
   },
   {
@@ -2610,9 +2946,9 @@ window.CODE_MAP = {
   },
   ".github/workflows/ci.yml": {
    "kind": "config",
-   "lines": 220,
+   "lines": 222,
    "role": "Pipeline CI : format, clippy et tests Linux/Windows, test d'interface, scripts SQL (SQLite + PostgreSQL), audit de sécurité, Hub web (API sur PostgreSQL + navigateur), image Docker du Hub, installateurs Windows, contrôle de synchronisation des documents générés.",
-   "size": 8344
+   "size": 8471
   },
   ".gitignore": {
    "kind": "config",
@@ -2624,13 +2960,13 @@ window.CODE_MAP = {
    "kind": "config",
    "lines": 21,
    "role": "Consignes pour toute personne ou IA qui reprend le dépôt (règles Git, tests, sécurité).",
-   "size": 1899
+   "size": 2328
   },
   "BILAN_BASCULE_HORS_LIMITE.md": {
    "kind": "config",
-   "lines": 77,
+   "lines": 87,
    "role": "Document de passation : état exact du projet et prochaine action.",
-   "size": 7192
+   "size": 7612
   },
   "Cargo.lock": {
    "kind": "config",
@@ -2646,9 +2982,9 @@ window.CODE_MAP = {
   },
   "README.md": {
    "kind": "config",
-   "lines": 18,
+   "lines": 20,
    "role": "Présentation du projet et liens vers la documentation.",
-   "size": 1254
+   "size": 1507
   },
   "app/src-tauri/Cargo.toml": {
    "kind": "config",
@@ -2868,9 +3204,9 @@ window.CODE_MAP = {
   },
   "documents/03-tableau-agile/data.js": {
    "kind": "doc",
-   "lines": 75,
+   "lines": 82,
    "role": "Données du tableau : backlog, sprints, cérémonies (à mettre à jour à chaque revue).",
-   "size": 11631
+   "size": 14269
   },
   "documents/03-tableau-agile/index.html": {
    "kind": "doc",
@@ -2940,9 +3276,9 @@ window.CODE_MAP = {
   },
   "documents/07-donnees/README.md": {
    "kind": "doc",
-   "lines": 235,
+   "lines": 237,
    "role": "Méthode Merise pas à pas : règles de gestion → MCD → MLD → MPD.",
-   "size": 17782
+   "size": 18114
   },
   "documents/07-donnees/hub-jeu-essai-postgresql.sql": {
    "kind": "doc",
@@ -2982,45 +3318,45 @@ window.CODE_MAP = {
   },
   "documents/08-architecture-technique.md": {
    "kind": "doc",
-   "lines": 185,
+   "lines": 226,
    "role": "Architecture technique.",
-   "size": 8947
+   "size": 11554
   },
   "documents/09-securite.md": {
    "kind": "doc",
-   "lines": 136,
+   "lines": 167,
    "role": "Sécurité.",
-   "size": 12860
+   "size": 17112
   },
   "documents/10-tests-et-recette.md": {
    "kind": "doc",
-   "lines": 81,
+   "lines": 97,
    "role": "Tests et recette.",
-   "size": 7130
+   "size": 9820
   },
   "documents/11-installation-deploiement.md": {
    "kind": "doc",
-   "lines": 92,
+   "lines": 108,
    "role": "Installation et déploiement.",
-   "size": 7290
+   "size": 8553
   },
   "documents/12-guide-pedagogique-developpeur.md": {
    "kind": "doc",
    "lines": 155,
    "role": "Guide pédagogique.",
-   "size": 14965
+   "size": 15064
   },
   "documents/13-grille-competences-dwwm.md": {
    "kind": "doc",
    "lines": 145,
    "role": "Grille DWWM.",
-   "size": 11060
+   "size": 12148
   },
   "documents/14-technical-overview-en.md": {
    "kind": "doc",
    "lines": 30,
    "role": "Synthèse technique en anglais.",
-   "size": 2864
+   "size": 3293
   },
   "documents/15-explorateur-code/data.js": {
    "kind": "doc",
@@ -3048,9 +3384,9 @@ window.CODE_MAP = {
   },
   "documents/README.md": {
    "kind": "doc",
-   "lines": 28,
+   "lines": 30,
    "role": "Index de la documentation et ordre de lecture.",
-   "size": 3049
+   "size": 3196
   },
   "hub/Cargo.toml": {
    "kind": "config",
@@ -3208,11 +3544,17 @@ window.CODE_MAP = {
    "role": "Règles de formatage du code Rust.",
    "size": 45
   },
+  "tests/e2e/board_smoke.py": {
+   "kind": "script",
+   "lines": 32,
+   "role": "Test de bout en bout du tableau agile : nombre de cartes égal à data.js, filtre par sprint, aucune erreur JavaScript.",
+   "size": 1429
+  },
   "tests/e2e/explorer_smoke.py": {
    "kind": "script",
-   "lines": 55,
+   "lines": 63,
    "role": "Scénario automatisé du document explicatif interactif (boîte de document, dossier, liens, tracé complet).",
-   "size": 2431
+   "size": 2900
   },
   "tests/e2e/hub_smoke.py": {
    "kind": "script",
@@ -3240,9 +3582,9 @@ window.CODE_MAP = {
   },
   "tools/code_map/descriptions.json": {
    "kind": "config",
-   "lines": 791,
+   "lines": 792,
    "role": "Descriptions des dossiers/fichiers/documents et définition des parcours fléchés (vérifiés contre le code).",
-   "size": 39128
+   "size": 39283
   }
  },
  "flows": [

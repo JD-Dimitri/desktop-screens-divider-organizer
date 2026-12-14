@@ -231,4 +231,6 @@ Résultat attendu des tests négatifs Hub (obtenu sur PostgreSQL 16) : 3e poste 
 | Locale (SQLite) | Fermer DSDO puis copier `%APPDATA%\fr.j3ds.dsdo\dsdo.sqlite` ; ou à chaud : `sqlite3 dsdo.sqlite ".backup sauvegarde.sqlite"` | Fermer DSDO, remplacer le fichier |
 | Hub (PostgreSQL) | `pg_dump -Fc -n hub dsdo > hub_AAAAMMJJ.dump` quotidien + rétention 30 jours, copie hors site chiffrée | `pg_restore -d dsdo --clean hub_AAAAMMJJ.dump` puis vérification par les requêtes H1-H3 |
 
+Le schéma `hub-schema-postgresql.sql` est la **source unique** du Hub : il est appliqué tel quel par la CI, par le test d'intégration `hub/tests/api_postgres.rs` et par `docker compose`. L'API s'y connecte avec le compte `hub_app` (moindre privilège, vérifié par le test : `DELETE` sur les comptes et `DROP TABLE` refusés).
+
 Une sauvegarde **non testée** n'existe pas : la procédure de restauration est rejouée à chaque sprint de livraison (11-installation-deploiement).

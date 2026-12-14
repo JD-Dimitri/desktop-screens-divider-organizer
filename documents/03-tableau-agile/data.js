@@ -3,7 +3,7 @@
  * « Réinitialiser » revient à ces données. Mettez ce fichier à jour à chaque revue de sprint.
  */
 window.BOARD_DATA = {
-  version: "2026-12-14",
+  version: "2026-12-14 (S5)",
   columns: [
     { id: "backlog", title: "Backlog produit" },
     { id: "todo", title: "À faire (sprint)" },
@@ -26,7 +26,7 @@ window.BOARD_DATA = {
     { id: "S2", name: "Sprint 2 - Windows + appli", goal: "Brancher Windows (écrans, fenêtres, icônes) et livrer l'application Tauri utilisable.", start: "2026-12-14", end: "2026-12-28", status: "en cours (validation sur PC Windows)" },
     { id: "S3", name: "Sprint 3 - Confort", goal: "Glisser-déposer avec surimpression, zone de notification, démarrage avec Windows.", start: "2026-12-29", end: "2027-01-11", status: "planifié" },
     { id: "S4", name: "Sprint 4 - Étendre", goal: "Icônes multi-écrans, import/export, anglais.", start: "2027-01-12", end: "2027-01-25", status: "planifié" },
-    { id: "S5", name: "Sprint 5 - Hub web", goal: "Site et API : comptes, licences, synchronisation des profils.", start: "2027-01-26", end: "2027-02-08", status: "planifié" },
+    { id: "S5", name: "Sprint 5 - Hub web", goal: "Site et API : comptes, licences, synchronisation des profils.", start: "2027-01-26", end: "2027-02-08", status: "en cours (avancé : API et site faits, en revue)" },
     { id: "S6", name: "Sprint 6 - Vente", goal: "macOS / Linux, signature de code, mise en vente.", start: "2027-02-09", end: "2027-02-22", status: "planifié" }
   ],
   cards: [
@@ -57,9 +57,14 @@ window.BOARD_DATA = {
     { id: "US-40", epic: "E3", sprint: "S4", col: "backlog", pts: 5, title: "Icônes sur plusieurs écrans", story: "En tant que Sofia, je veux des icônes sur mon 2e écran.", ac: ["Règle avec écran cible"], proof: "" },
     { id: "US-41", epic: "E1", sprint: "S4", col: "backlog", pts: 3, title: "Import / export de profils (JSON)", story: "En tant qu'utilisateur, je veux partager mes profils.", ac: ["Schéma validé à l'import"], proof: "" },
     { id: "US-42", epic: "E4", sprint: "S4", col: "backlog", pts: 3, title: "Interface en anglais", story: "As a user, I want DSDO in English.", ac: ["Textes externalisés"], proof: "" },
-    { id: "US-50", epic: "E5", sprint: "S5", col: "backlog", pts: 8, title: "Hub : inscription / connexion sécurisées", story: "En tant que client, je veux un compte pour gérer ma licence.", ac: ["Mot de passe Argon2id", "Limitation des tentatives", "RGPD"], proof: "conçu : 07-donnees (MCD Hub), 09-securite" },
-    { id: "US-51", epic: "E5", sprint: "S5", col: "backlog", pts: 5, title: "Hub : API REST licences", story: "En tant que DSDO, je veux vérifier une licence.", ac: ["Activation par poste", "JWT courte durée"], proof: "" },
-    { id: "US-52", epic: "E5", sprint: "S5", col: "backlog", pts: 5, title: "Hub : synchronisation des profils (documents JSON)", story: "En tant que Sofia, je veux mes profils sur tous mes PC.", ac: ["Versionnage", "Conflits gérés"], proof: "" },
+    { id: "US-50", epic: "E5", sprint: "S5", col: "review", pts: 8, title: "Hub : inscription / connexion sécurisées", story: "En tant que client, je veux un compte pour gérer ma licence.", ac: ["Mot de passe Argon2id", "Limitation des tentatives (5 échecs / 15 min → 429)", "Pas d'énumération des comptes", "Consentement RGPD"], proof: "hub/src/routes/auth.rs, hub/src/security.rs, hub/tests/api_postgres.rs (CI job Hub web)" },
+    { id: "US-51", epic: "E5", sprint: "S5", col: "review", pts: 5, title: "Hub : API REST licences", story: "En tant que DSDO, je veux vérifier une licence.", ac: ["Activation par poste (409 au-delà du maximum)", "Jeton HS256 de 15 min", "Vérification d'une clé par l'application"], proof: "hub/src/routes/licences.rs, hub/openapi.yaml" },
+    { id: "US-52", epic: "E5", sprint: "S5", col: "review", pts: 5, title: "Hub : synchronisation des profils (documents JSON)", story: "En tant que Sofia, je veux mes profils sur tous mes PC.", ac: ["Versionnage (ETag)", "Conflits gérés (If-Match → 412)", "Document validé par le modèle de l'application"], proof: "hub/src/routes/profils.rs ; côté application de bureau : envoi à coder (US-57)" },
+    { id: "US-53", epic: "E5", sprint: "S5", col: "review", pts: 5, title: "Hub : site web (vitrine, espace client, pages légales)", story: "En tant que client, je veux gérer licences, profils et données depuis un navigateur, aussi sur mobile.", ac: ["Responsive (375 px sans débordement)", "Accessible au clavier", "Export et suppression RGPD", "SEO : titre, description, robots.txt"], proof: "hub/web/, tests/e2e/hub_smoke.py (captures CI)" },
+    { id: "US-54", epic: "E5", sprint: "S5", col: "review", pts: 3, title: "Hub : conteneurs et contrat d'API", story: "En tant que développeur, je veux lancer le Hub en une commande et connaître son contrat.", ac: ["Dockerfile non root", "docker compose (PostgreSQL + API)", "OpenAPI 3.1"], proof: "hub/Dockerfile, compose.yaml, hub/openapi.yaml, job CI Image Docker du Hub" },
+    { id: "US-55", epic: "E5", sprint: "S5", col: "todo", pts: 5, title: "Hub : e-mail de vérification, jeton de rafraîchissement, purge du journal", story: "En tant qu'éditeur, je veux des comptes vérifiés et des sessions longues sûres.", ac: ["Lien de vérification signé", "Cookie HttpOnly Secure SameSite=Strict", "Journal purgé après 6 mois"], proof: "" },
+    { id: "US-56", epic: "E5", sprint: "S6", col: "backlog", pts: 8, title: "Hub : paiement en ligne et création des licences", story: "En tant que client, je veux acheter DSDO en ligne.", ac: ["Prestataire de paiement (webhook signé)", "Licence créée à la commande payée"], proof: "" },
+    { id: "US-57", epic: "E5", sprint: "S5", col: "todo", pts: 5, title: "Application : se connecter au Hub et synchroniser", story: "En tant que Sofia, je veux que mon PC envoie et reçoive mes profils.", ac: ["Appel HTTPS depuis Rust", "Gestion du 412"], proof: "" },
     { id: "US-60", epic: "E6", sprint: "S6", col: "backlog", pts: 13, title: "Portage macOS (Accessibility API)", story: "En tant qu'utilisateur Mac, je veux DSDO.", ac: ["Fenêtres", "Icônes : limité"], proof: "" },
     { id: "US-61", epic: "E6", sprint: "S6", col: "backlog", pts: 13, title: "Portage Linux (X11 / Wayland)", story: "En tant qu'utilisateur Linux, je veux DSDO.", ac: ["X11 d'abord"], proof: "" },
     { id: "US-62", epic: "E6", sprint: "S6", col: "backlog", pts: 3, title: "Signature de code et page de vente", story: "En tant qu'éditeur, je veux un installateur de confiance.", ac: ["Certificat", "SmartScreen"], proof: "" }
@@ -69,6 +74,8 @@ window.BOARD_DATA = {
     { date: "2026-12-14", type: "Revue S1", note: "Cœur livré, 26 tests verts. Démo via tests." },
     { date: "2026-12-14", type: "Incident CI", note: "cargo audit : RUSTSEC-2026-0459 (SQLite) → mise à jour rusqlite 0.44, job vert." },
     { date: "2026-12-14", type: "Demande du PO", note: "Schéma papier du document explicatif interactif validé (go_doc_exp_int) → US-05 ajoutée et réalisée." },
-    { date: "2026-12-14", type: "Rétrospective S1", note: "+ CI dès le départ. - Pas de PC Windows pour tester : prévoir recette manuelle (US-26)." }
+    { date: "2026-12-14", type: "Rétrospective S1", note: "+ CI dès le départ. - Pas de PC Windows pour tester : prévoir recette manuelle (US-26)." },
+    { date: "2026-12-14", type: "Planning S5 (avancé)", note: "Le PO demande d'avancer le Hub web (grille DWWM). Pile choisie : Rust axum + PostgreSQL 16 (PostgreSQL provisoire, en attente de validation). Identifiant fr.j3ds.dsdo confirmé." },
+    { date: "2026-12-14", type: "Revue S5 (partielle)", note: "API + site + tests (unitaires, PostgreSQL, navigateur) + conteneurs livrés. Reste : US-55, US-57, paiement (US-56)." }
   ]
 };

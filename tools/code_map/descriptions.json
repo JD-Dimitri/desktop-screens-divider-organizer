@@ -132,7 +132,8 @@
     "hub/web/mentions-legales.html": "Mentions légales (LCEN art. 6) : modèle avec les champs éditeur/hébergeur à compléter.",
     "hub/web/robots.txt": "Indexation : vitrine et pages légales autorisées, API exclue.",
     "hub/web/favicon.svg": "Icône du site (deux zones, aux couleurs de DSDO).",
-    "tests/e2e/hub_smoke.py": "Test de bout en bout du site du Hub dans Chrome : en-têtes, inscription, connexion, licences, profils, export, mobile, suppression, pages légales."
+    "tests/e2e/hub_smoke.py": "Test de bout en bout du site du Hub dans Chrome : en-têtes, inscription, connexion, licences, profils, export, mobile, suppression, pages légales.",
+    "tests/e2e/board_smoke.py": "Test de bout en bout du tableau agile : nombre de cartes égal à data.js, filtre par sprint, aucune erreur JavaScript."
   },
   "documents": [
     {
@@ -166,7 +167,7 @@
       "path": "documents/03-tableau-agile/index.html",
       "title": "03 · Tableau agile",
       "what": "Le tableau de bord vivant du projet, façon Trello.",
-      "contains": "Colonnes Backlog / À faire / En cours / En revue / Fait, 29 cartes avec preuves, vues Backlog, Sprints, Cérémonies, DoR/DoD.",
+      "contains": "Colonnes Backlog / À faire / En cours / En revue / Fait, 34 cartes avec preuves, vues Backlog, Sprints, Cérémonies, DoR/DoD.",
       "use": "Suivre et planifier le travail, au quotidien.",
       "when": "Tous les jours.",
       "dwwm": "C1 (outils collaboratifs), C2"

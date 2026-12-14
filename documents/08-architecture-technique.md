@@ -146,17 +146,19 @@ sequenceDiagram
 ## 6. Arborescence du dépôt
 
 ```
-.github/workflows/ci.yml      CI : qualité Linux/Windows, interface, bases, audit, installateurs
+.github/workflows/ci.yml      CI : qualité Linux/Windows, interface, bases, Hub web, image Docker, audit, installateurs
 crates/dsdo-core/             métier + SQLite (sql/schema_v1.sql)
 crates/dsdo-platform/         trait Desktop, Win32, simulé
 app/src-tauri/                application Tauri (commandes, raccourcis, configuration, icônes)
 app/ui/                       interface HTML/CSS/JS
-tests/e2e/                    test de bout en bout de l'interface
+hub/                          DSDO Hub : API REST (src/), site web (web/), test PostgreSQL, Dockerfile, OpenAPI
+compose.yaml                  environnement de développement du Hub (PostgreSQL 16 + API)
+tests/e2e/                    tests de bout en bout (application, Hub, tableau agile, explorateur)
 tools/                        scripts (génération du prototype)
 documents/                    toute la documentation projet
 ```
 
-## 7. Architecture cible du DSDO Hub (sprint 5, conçue)
+## 7. Architecture du DSDO Hub (sprint 5 : API et site réalisés, non déployés)
 
 ```mermaid
 flowchart LR
@@ -181,4 +183,43 @@ flowchart LR
 | PUT | `/api/v1/profils/{nom}` | Envoyer un profil (en-tête `If-Match: <version>`) | 200 / 412 (conflit) |
 | DELETE | `/api/v1/moi` | Supprimer mon compte (RGPD) | 204 |
 
-Principes : API **sans état** (REST), versionnée (`/v1`), codes HTTP standard, erreurs au format `application/problem+json` (RFC 9457), pagination par curseur, toutes les entrées validées côté serveur, journal des accès sans données personnelles. Pile envisagée : Rust (axum) ou Node.js (Express/Fastify) selon le choix fait au sprint 5 ; base PostgreSQL déjà modélisée (07-donnees).
+Principes : API **sans état** (REST), versionnée (`/v1`), codes HTTP standard, erreurs au format `application/problem+json` (RFC 9457), pagination par curseur, toutes les entrées validées côté serveur, journal des accès sans données personnelles. Contrat complet et à jour : `hub/openapi.yaml` (OpenAPI 3.1). Routes ajoutées à la réalisation : `GET /sante`, `GET /moi`, `GET /moi/export` (portabilité RGPD), `POST /licences/verifier` (appelée par l'application, sans compte), `GET`/`DELETE /profils/{nom}`. Le jeton de rafraîchissement en cookie et l'e-mail de vérification restent à faire (US-55).
+
+### 7.1 Pile retenue et pourquoi
+
+| Choix | Alternatives | Raison |
+|---|---|---|
+| **Rust + axum 0.8** (API) | Node.js (Express/Fastify), PHP (Symfony) | Même langage que l'application : le serveur valide les profils avec **le même code** (`dsdo_core::model::Layout::validate`) ; typage fort ; un seul outillage CI |
+| **PostgreSQL 16** (provisoire, à valider par le PO) | MySQL/MariaDB, MongoDB | Contraintes et déclencheurs pour les règles métier, JSONB pour les profils (relationnel + documentaire dans un seul moteur) |
+| `tokio-postgres` + `deadpool` (SQL écrit à la main) | ORM (Diesel, SeaORM), sqlx | Requêtes paramétrées lisibles, visibles et expliquées ; pas de compilation dépendant d'une base |
+| HTML/CSS/JS sans framework (site) | React, Vue | Peu d'écrans ; aucune dépendance à auditer ; même règles que l'interface de bureau |
+| Jeton HS256 écrit en 60 lignes (`security.rs`) | bibliothèque `jsonwebtoken` | La bibliothèque embarque RSA (avis RUSTSEC-2023-0071 non corrigé) : `cargo audit` échouerait. Chaque refus (signature, `alg: none`, expiration, émetteur) est testé |
+
+### 7.2 Couches et chemin d'une requête
+
+```mermaid
+sequenceDiagram
+  participant N as Navigateur (hub.js)
+  participant R as Routeur (lib.rs)
+  participant A as AuthUser (lib.rs)
+  participant H as routes/profils.rs
+  participant V as validation.rs + dsdo-core
+  participant P as PostgreSQL (hub)
+  N->>R: PUT /api/v1/profils/Travail + Bearer + If-Match "2"
+  R->>R: corps ≤ 64 Kio, en-têtes de sécurité
+  R->>A: extraire l'utilisateur
+  A->>A: vérifier le jeton (signature, expiration)
+  A->>P: compte non supprimé ?
+  R->>H: enregistrer()
+  H->>V: valider le document (même règles que le PC)
+  H->>P: UPDATE … WHERE version = 2 RETURNING version
+  alt version encore à 2
+    P-->>H: 3
+    H-->>N: 200 + ETag "3"
+  else modifié depuis un autre PC
+    P-->>H: aucune ligne
+    H-->>N: 412 (problem+json)
+  end
+```
+
+Le parcours « Se connecter au Hub » et le parcours « Synchroniser un profil » sont animés, fichier par fichier, dans `documents/15-explorateur-code`.

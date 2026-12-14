@@ -97,6 +97,8 @@ Définie dans `app/src-tauri/tauri.conf.json`. Chaque directive a une raison :
 - Sprint 6 : certificat de signature de code (Authenticode) pour l'installateur, empreintes SHA-256 publiées avec chaque version, mises à jour signées (le module de mise à jour de Tauri vérifie une signature avant d'installer).
 
 ## 6. RGPD et confidentialité
+
+> Hub : la politique de confidentialité (`hub/web/confidentialite.html`), le consentement à l'inscription, l'export de toutes les données (art. 15 et 20) et la suppression du compte (art. 17) sont réalisés et testés (§ 8.1).
 - **Application v1** : aucune donnée personnelle collectée ni transmise ; les titres de fenêtres sont lus en mémoire et **jamais enregistrés**. Seuls les noms d'icônes sont stockés localement (instantanés), sur le poste de l'utilisateur.
 - **Hub** (sprint 5) : registre des traitements ; base légale (contrat) ; **minimisation** (e-mail + empreinte de mot de passe ; IP **hachée** dans le journal ; empreinte matérielle **hachée**) ; durées de conservation (journal : 90 jours ; compte supprimé : anonymisation immédiate, commandes 10 ans pour la comptabilité) ; droits d'accès, de rectification, d'effacement (`DELETE /api/v1/moi`) et de portabilité (export JSON) ; mentions légales et politique de confidentialité ; pas de traceur publicitaire, donc pas de bandeau cookies (cookie de session strictement nécessaire uniquement).
 
@@ -128,6 +130,35 @@ Définie dans `app/src-tauri/tauri.conf.json`. Chaque directive a une raison :
 | A10 SSRF | L'API n'effectue aucune requête vers une URL fournie par l'utilisateur |
 
 Les recommandations de l'**ANSSI** (guide d'hygiène informatique, recommandations pour la sécurisation des sites web, règles de programmation sécurisée en Rust) sont la référence française à citer et suivre.
+
+### 8.1 Ce qui est réellement codé et testé dans le Hub (14/12/2026)
+
+| Mesure | Où (code) | Preuve (test) |
+|---|---|---|
+| Argon2id, sel aléatoire, paramètres OWASP | `hub/src/security.rs` `hash_password` | `password_hash_is_argon2id_salted_and_verifiable` |
+| Même temps de réponse si le compte n'existe pas (hachage factice) | `security.rs` `dummy_hash`, `routes/auth.rs` | parcours : connexion compte inconnu → 401 |
+| Inscription sans énumération (réponse identique) | `routes/auth.rs` `MESSAGE_INSCRIPTION` | `assert_eq!(r1.body, r2.body)` |
+| Politique de mot de passe 12 à 128 caractères (ANSSI/CNIL : la longueur d'abord) | `validation.rs` `password` | `passwords` + parcours 400 |
+| Limitation des tentatives : 5 échecs / 15 min par IP **ou** par compte → 429 + `Retry-After` | `routes/auth.rs` | parcours : 6e tentative refusée même avec le bon mot de passe |
+| IP jamais stockée en clair (HMAC-SHA256 avec sel secret) | `security.rs` `ip_hash` | parcours : aucune IP en clair dans `journal_connexion` |
+| Jeton HS256 15 min : algorithme imposé, signature en temps constant, émetteur, expiration | `security.rs` `verify_token` | `token_refusals` (charge modifiée, `alg: none`, expiré, mauvaise clé) |
+| Compte supprimé = accès coupé immédiatement, même avec un jeton valide | `lib.rs` `AuthUser` (relit le compte) | parcours : `/moi` → 401 après suppression |
+| Contrôle d'accès (A01) : chaque requête filtre sur l'utilisateur du jeton ; ressource d'autrui = 404 | `routes/licences.rs`, `routes/profils.rs` | parcours : licence d'un autre client → 404, profils d'autrui invisibles |
+| Injection (A03) : 100 % de requêtes paramétrées (`$1`, `$2`…) | `routes/*.rs` | revue de code + tests d'entrées invalides |
+| Validation serveur de chaque entrée ; document de profil validé par `dsdo-core` | `validation.rs` | `documents_are_validated_with_the_desktop_model` + parcours 400 |
+| Corps limité à 64 Kio (déni de service) | `lib.rs` `RequestBodyLimitLayer` | parcours : 413 |
+| En-têtes : CSP stricte, `nosniff`, `no-referrer`, `X-Frame-Options: DENY`, HSTS, `Permissions-Policy`, `Cache-Control: no-store` sur l'API | `lib.rs`, `routes/mod.rs` | parcours + `hub_smoke.py` |
+| Erreurs sans détail technique (problem+json) | `error.rs` `internal` | parcours : `Content-Type: application/problem+json` |
+| Site : aucun `innerHTML`, jeton en mémoire seulement, aucun cookie | `hub/web/hub.js` | `hub_smoke.py` (aucune erreur JavaScript ni violation CSP) |
+| Moindre privilège : l'API se connecte avec `hub_app` (pas de DELETE sur les comptes, pas de DDL) | schéma `07-donnees`, `DATABASE_URL` | parcours : `DELETE FROM hub.utilisateur` et `DROP TABLE` → 42501 |
+| Règle « postes max » garantie par la base même en accès concurrents | déclencheur `trg_postes_max` (verrou `FOR UPDATE`) | parcours : 409 |
+| Suppression irréversible confirmée par le mot de passe ; effacement en une transaction | `routes/compte.rs` `supprimer` | parcours : 403 puis 204 |
+| Secrets uniquement dans l'environnement ; démarrage refusé si secret absent ou < 32 caractères | `config.rs` | `missing_or_weak_secrets_are_refused` |
+| Conteneur exécuté sans privilèges (uid 10001), image sans outils de compilation | `hub/Dockerfile` | job CI « Image Docker du Hub » |
+
+Restent à faire (US-55, US-56) : vérification de l'e-mail, jeton de rafraîchissement en cookie `HttpOnly; Secure; SameSite=Strict` (il faudra alors une protection CSRF), purge automatique du journal après 6 mois, webhooks de paiement signés, TLS assuré par le proxy inverse de l'hébergeur. Derrière ce proxy, l'adresse IP réelle devra être lue dans `X-Forwarded-For` **uniquement** si le proxy est de confiance.
+
+Limite connue et assumée : bloquer un compte après 5 échecs permet à un tiers de gêner la connexion d'un client pendant 15 minutes (déni de service ciblé). C'est le compromis habituel ; la parade future est un CAPTCHA ou un délai progressif plutôt qu'un blocage.
 
 ## 9. Veille sécurité (méthode)
 - **Sources** : CERT-FR (avis et alertes), base RustSec, avis de sécurité Tauri et Microsoft (MSRC), OWASP, ANSSI.

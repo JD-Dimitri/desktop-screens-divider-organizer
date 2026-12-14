@@ -61,10 +61,12 @@ Fichier `.github/workflows/ci.yml`, déclenché à chaque push et pull request :
 
 | Job | Rôle | Bloquant |
 |---|---|---|
-| `qualite-linux` | Format, clippy, 33 tests Rust (Linux) | Oui |
+| `qualite-linux` | Format, clippy, 43 tests Rust (Linux) | Oui |
 | `tests-windows` | Clippy et tests sur Windows (compile le code Win32 réel) | Oui |
-| `interface` | Scénario Playwright sur `app/ui` et sur le prototype + prototype à jour | Oui |
+| `interface` | Scénario Playwright sur `app/ui` et sur le prototype + prototype à jour ; tableau agile ; explorateur de code synchronisé | Oui |
 | `bases-de-donnees` | Scripts SQLite et PostgreSQL 16 (jeux d'essai, tests négatifs) | Oui |
+| `hub-web` | Hub : tests unitaires, parcours complet sur PostgreSQL 16, site dans Chrome (captures) | Oui |
+| `image-hub` | Construit l'image Docker du Hub, vérifie l'utilisateur non root et `compose.yaml` | Oui |
 | `securite` | `cargo audit` | Oui |
 | `paquet-windows` | Construit le `.msi` et le `-setup.exe` (après `tests-windows`), publiés en artefacts | Oui |
 
@@ -80,7 +82,21 @@ Fichier `.github/workflows/ci.yml`, déclenché à chaque push et pull request :
 ### C.3 Automatisation prévue (sprint 6)
 Workflow `release.yml` déclenché par un tag `v*` : construction, **signature Authenticode** (certificat dans GitHub Secrets), signature des mises à jour Tauri, création de la Release et des empreintes, sans intervention manuelle.
 
-## D. Déploiement du DSDO Hub (sprint 5, prévu)
+## D. DSDO Hub : lancer, tester, déployer
+
+### D.1 Lancer en développement (réalisé et vérifié)
+
+```bash
+cp hub/env.exemple .env           # remplacer CHAQUE valeur : openssl rand -hex 32
+docker compose up --build         # PostgreSQL 16 + API + site sur http://localhost:8080
+```
+
+Au premier démarrage, le conteneur PostgreSQL applique `documents/07-donnees/hub-schema-postgresql.sql` puis donne son mot de passe au compte `hub_app` (`hub/docker/02-mot-de-passe-hub-app.sh`). L'API se connecte avec ce compte à privilèges réduits. Sans Docker : voir `hub/README.md`. Vérification : `curl http://localhost:8080/api/v1/sante` → `{"statut":"ok","base":"ok",…}`.
+
+### D.2 Ce que la CI vérifie à chaque push
+Job « Hub web » : tests unitaires + parcours complet sur PostgreSQL 16 + site dans Chrome (captures en artefact `captures-hub`). Job « Image Docker du Hub » : construction de l'image, exécution non root, validité de `compose.yaml`.
+
+### D.3 Déploiement (à faire : aucun serveur n'existe encore)
 
 | Environnement | Rôle | Données |
 |---|---|---|
@@ -88,4 +104,4 @@ Workflow `release.yml` déclenché par un tag `v*` : construction, **signature A
 | Recette (UAT) | Serveur identique à la production, validation par le PO | Données fictives |
 | Production | Hébergement en France/UE (RGPD), HTTPS | Réelles, sauvegardées chaque nuit |
 
-Procédure type : 1) image Docker construite et analysée en CI ; 2) migrations SQL appliquées par un outil versionné, **dans une transaction**, après `pg_dump` ; 3) déploiement en recette, tests de fumée automatiques ; 4) validation du PO ; 5) déploiement en production (bleu/vert ou redémarrage progressif) ; 6) surveillance (journaux, taux d'erreurs) ; 7) retour arrière = image précédente + restauration si migration destructive. Variables sensibles (`DATABASE_URL`, clé de signature des jetons, clés du prestataire de paiement) uniquement dans le gestionnaire de secrets de l'hébergeur, jamais dans le dépôt.
+Procédure type : 1) image Docker construite en CI (fait) puis analysée (à ajouter) ; 2) migrations SQL appliquées par un outil versionné, **dans une transaction**, après `pg_dump` ; 3) déploiement en recette, tests de fumée automatiques ; 4) validation du PO ; 5) déploiement en production (bleu/vert ou redémarrage progressif) ; 6) surveillance (journaux, taux d'erreurs) ; 7) retour arrière = image précédente + restauration si migration destructive. Variables sensibles (`DATABASE_URL`, clé de signature des jetons, clés du prestataire de paiement) uniquement dans le gestionnaire de secrets de l'hébergeur, jamais dans le dépôt.

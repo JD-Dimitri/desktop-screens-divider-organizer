@@ -24,4 +24,6 @@
 | 14 | [Technical overview (EN)](14-technical-overview-en.md) | Synthèse en anglais | Markdown |
 | 15 | [**Document explicatif interactif**](15-explorateur-code/index.html) | ① Boîte explicative de chaque document ; ② arborescence réelle du dépôt, rôle de chaque fichier, « utilisé par / utilise », **tracés fléchés** des fonctionnalités de l'utilisateur jusqu'au système. Généré depuis le code par `tools/build_code_map.py`, vérifié en CI | HTML/CSS/JS |
 
+Code du **DSDO Hub** (site + API, sprint 5) : [`../hub/README.md`](../hub/README.md), contrat d'API [`../hub/openapi.yaml`](../hub/openapi.yaml).
+
 Les fichiers HTML s'ouvrent directement dans un navigateur (double-clic), sans connexion. Les diagrammes Mermaid s'affichent sur GitHub.
