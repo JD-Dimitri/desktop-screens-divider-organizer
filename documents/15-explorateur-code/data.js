@@ -2156,7 +2156,7 @@ window.CODE_MAP = {
    "kind": "config",
    "lines": 77,
    "role": "Document de passation : état exact du projet et prochaine action.",
-   "size": 6995
+   "size": 7192
   },
   "Cargo.lock": {
    "kind": "config",

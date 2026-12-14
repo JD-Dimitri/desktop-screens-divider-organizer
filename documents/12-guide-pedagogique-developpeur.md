@@ -66,7 +66,7 @@
 5. **Conteneurs** pour reproduire la production (ex. service PostgreSQL de la CI, `docker compose` pour le Hub).
 6. Transfert de fichiers **sécurisé** (SSH/SFTP, jamais FTP en clair) et accès par clé.
 7. Documenter l'installation (pour un collègue ou pour vous dans 6 mois) : [11-B](11-installation-deploiement.md).
-**Exemple DSDO** : Rust + clippy + rustfmt, Git + branche `feat/documents-et-socle`, CI à 7 jobs dont Windows réel et PostgreSQL en conteneur.
+**Exemple DSDO** : Rust + clippy + rustfmt, Git + branche `feat/documents-et-socle`, CI à 6 jobs dont Windows réel et PostgreSQL en conteneur.
 
 ## Phase 6 - Maquetter (C2)
 

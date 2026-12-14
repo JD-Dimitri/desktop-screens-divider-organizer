@@ -117,7 +117,7 @@ Le **guide pédagogique (12)** explique le « comment » de **100 % des points**
 |---|---|---|---|
 | Procédure de déploiement rédigée | 11-C | Publication d'une version, retour arrière | ✅ |
 | Scripts de déploiement écrits et documentés | 11-C.1 | CI : construction des installateurs (artefacts) | ✅ |
-| Intégration / livraison continues (DevOps) | 11-C | 7 jobs GitHub Actions | ✅ |
+| Intégration / livraison continues (DevOps) | 11-C | 6 jobs GitHub Actions | ✅ |
 | Environnements (développement, recette, production) | 11-D | Décrits pour le Hub | 🟡 / ⏳ S5 |
 | Migrations de base de données | 11-C.2 | Mécanisme `user_version` ; procédure vN documentée | 🟡 |
 | Risques de sécurité liés au déploiement | 09 §5.6-5.7 | Audit, permissions CI ; signature à venir | ✅ partiel / ⏳ S6 |

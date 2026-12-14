@@ -32,7 +32,7 @@ REINIT. : aucune limite annoncée dans cette session (pas de date inventée).
 - Commit `34ff165` : qualité Linux ✅, tests Windows ✅ (le code Win32 compile et passe clippy sur Windows réel), interface ✅, audit ✅ ; installateurs annulés par un push suivant (annulation automatique des exécutions obsolètes).
 - Commit `0206995` : audit ❌ (RUSTSEC-2026-0459, SQLite) → corrigé dans `34ff165`.
 - Commit `e731c8c` : 6 jobs verts sur 7, dont **installateurs Windows ✅** (artefact `dsdo-windows-installateurs`, 6,5 Mo) ; le job SQL a échoué à l'étape sauvegarde/restauration (outils `pg_dump` 17 du runner incompatibles avec le serveur 16) → corrigé en utilisant les outils du conteneur (commit suivant).
-- Exécutions suivantes : consulter l'onglet Actions de la branche.
+- Commit `0e8ef42` : **les 6 jobs sont verts** (Linux, Windows, interface + explorateur, SQL SQLite/PostgreSQL avec sauvegarde-restauration, audit, installateurs MSI + NSIS) : https://github.com/JD-Dimitri/desktop-screens-divider-organizer/actions/runs/49263601666
 
 ## Travaux restants
 1. Recette manuelle sur Windows 11 (US-26) et test de l'installateur sur machine propre (US-25).
@@ -69,7 +69,7 @@ Télécharger l'artefact **dsdo-windows-installateurs** de la dernière exécuti
 |---|---|---|
 | Conception et documentation | █████████░ 90 % | Faite ; Hub à détailler en OpenAPI |
 | Application Windows v1 | ██████░░░░ 60 % | Codée et testée en CI ; recette réelle et sprint 3 à faire |
-| Qualité / CI / sécurité | ████████░░ 80 % | 7 jobs ; signature et publication automatisée à faire |
+| Qualité / CI / sécurité | ████████░░ 80 % | 6 jobs ; signature et publication automatisée à faire |
 | DSDO Hub web | █░░░░░░░░░ 10 % | Modèle de données et contrat d'API seulement |
 | macOS / Linux, vente | ░░░░░░░░░░ 0 % | Non commencé |
 | Déploiement / production | ░░░░░░░░░░ 0 % | Aucune version publiée, rien en production |
