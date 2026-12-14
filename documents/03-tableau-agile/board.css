@@ -1,0 +1,37 @@
+:root { --bg:#f4f6fb; --card:#fff; --line:#d8deeb; --text:#18213a; --muted:#5b6785; --accent:#3a63f0; --danger:#c8324c; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+header { background: #18213a; color: #fff; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { margin: 0; font-size: 18px; } h1 small { font-weight: 400; opacity: .7; font-size: 12px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+button, select, input, textarea { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; background: #fff; color: var(--text); }
+button { cursor: pointer; } button.primary { background: var(--accent); color: #fff; border-color: var(--accent); } button.danger { color: var(--danger); border-color: var(--danger); }
+nav [role=tab] { background: transparent; color: #cfd6ea; border-color: #3a4566; }
+nav [aria-selected=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
+:focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: #fff; }
+.stats { margin-left: auto; color: var(--muted); }
+main { padding: 14px 16px; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; }
+.col { background: #e9edf6; border-radius: 10px; padding: 8px; min-height: 300px; }
+.col h2 { font-size: 13px; margin: 2px 4px 8px; display: flex; justify-content: space-between; }
+.col.over { outline: 2px dashed var(--accent); }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 5px solid; border-radius: 8px; padding: 8px; margin-bottom: 8px; cursor: grab; }
+.card .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); gap: 6px; }
+.card .t { font-weight: 600; margin: 3px 0; }
+.card .proof { font-size: 11.5px; color: var(--muted); word-break: break-word; }
+.card .moves { display: flex; gap: 4px; margin-top: 6px; } .card .moves button { padding: 1px 6px; font-size: 12px; }
+.pts { background: #18213a; color: #fff; border-radius: 99px; padding: 0 7px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.bar { height: 10px; background: #e3e8f3; border-radius: 99px; overflow: hidden; min-width: 120px; }
+.bar > span { display: block; height: 100%; background: #22b07d; }
+.sprint { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.sprint h3 { margin: 0 0 4px; }
+.doc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; max-width: 900px; }
+dialog { border: none; border-radius: 12px; padding: 0; width: min(640px, 95vw); }
+dialog form { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+dialog label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+dialog .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 6px 0 0; }
+@media (max-width: 700px) { dialog .row { grid-template-columns: 1fr 1fr; } }

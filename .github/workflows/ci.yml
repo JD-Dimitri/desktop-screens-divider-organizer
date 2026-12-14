@@ -59,6 +59,11 @@ jobs:
         run: |
           mkdir -p captures
           python tests/e2e/ui_smoke.py "$(which google-chrome)" captures
+      - name: Le prototype autonome est à jour et fonctionne
+        run: |
+          python tools/build_prototype.py
+          git diff --exit-code documents/06-prototype/
+          DSDO_UI=documents/06-prototype/prototype-dsdo.html python tests/e2e/ui_smoke.py "$(which google-chrome)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

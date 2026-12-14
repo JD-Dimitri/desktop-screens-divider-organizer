@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSDO - Charte graphique et maquettes</title>
+<style>
+  body { font: 15px/1.55 "Segoe UI", system-ui, sans-serif; margin: 0; background: #0f1422; color: #e8ecf6; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  h1 { margin-top: 0; } h2 { border-bottom: 1px solid #2b3657; padding-bottom: 4px; margin-top: 36px; }
+  a { color: #8fb0ff; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sw div { border-radius: 10px; padding: 10px; border: 1px solid #2b3657; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; } th, td { border-bottom: 1px solid #2b3657; padding: 6px; text-align: left; }
+  .ok { color: #5fe0a8; font-weight: 600; }
+  figure { margin: 18px 0; } figure img { width: 100%; border: 1px solid #2b3657; border-radius: 10px; }
+  figcaption { color: #9aa6c4; font-size: 13px; margin-top: 4px; }
+  .comp { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #171e31; padding: 14px; border-radius: 10px; }
+  .b { font: inherit; border-radius: 8px; padding: 6px 10px; border: 1px solid #2b3657; background: #1e2740; color: #e8ecf6; }
+  .b.p { background: #3a63f0; border-color: #3a63f0; color: #fff; } .b.d { border-color: #e5546c; color: #ffd5dc; }
+  .badge { background: #f2a93b; color: #1b1300; border-radius: 99px; padding: 2px 10px; font-weight: 600; }
+  .zone { width: 150px; height: 90px; border: 2px solid #4f7cff; background: #4f7cff44; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column; font-weight: 600; }
+  .note { background: #171e31; border-left: 4px solid #f2a93b; padding: 8px 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+<h1>DSDO - Charte graphique et maquettes (haute fidélité)</h1>
+<p>Étape 5 de la méthode, après les <a href="../04-wireframes/wireframes.html">wireframes</a>. Les maquettes ci-dessous sont des <strong>captures de l'interface réelle</strong> (générées automatiquement par Playwright à partir de <code>app/ui</code> en mode démo), ce qui garantit que maquette et produit ne divergent pas.</p>
+<p class="note"><strong>Comment on construit une maquette :</strong> 1) définir les <em>design tokens</em> (couleurs, typographie, espacements, rayons) ; 2) <strong>vérifier les contrastes</strong> (WCAG 2.1 AA : 4,5:1 pour le texte normal, 3:1 pour le texte large et les éléments d'interface) ; 3) dessiner les composants (boutons, champs, zone, notification) et leurs états (survol, focus, désactivé, erreur) ; 4) assembler les écrans en suivant les wireframes ; 5) tester en largeur réduite ; 6) faire valider.</p>
+
+<h2>1. Couleurs (design tokens)</h2>
+<div class="sw">
+  <div style="background:#0f1422">--bg<br>#0F1422</div>
+  <div style="background:#171e31">--panel<br>#171E31</div>
+  <div style="background:#1e2740">--panel2<br>#1E2740</div>
+  <div style="background:#3a63f0">--accent<br>#3A63F0</div>
+  <div style="background:#e5546c">--danger<br>#E5546C</div>
+  <div style="background:#22b07d">--ok<br>#22B07D</div>
+  <div style="background:#f2a93b;color:#1b1300">démo<br>#F2A93B</div>
+  <div style="background:#e8ecf6;color:#0f1422">--text<br>#E8ECF6</div>
+</div>
+<p>Palette des zones (8 teintes distinctes, cycle) : #4F7CFF, #22B07D, #F2A93B, #E5546C, #8E6CF0, #1FB5C9, #C97B2A, #6B7A90. La couleur n'est <strong>jamais</strong> la seule information : chaque zone porte aussi un numéro, un nom et son usage (RGAA critère 3.1).</p>
+
+<h2>2. Contrastes vérifiés (calcul WCAG)</h2>
+<table>
+  <thead><tr><th>Usage</th><th>Texte</th><th>Fond</th><th>Ratio</th><th>AA texte normal (4,5)</th></tr></thead>
+  <tbody>
+    <tr><td>Texte principal</td><td>#E8ECF6</td><td>#0F1422</td><td>15,53</td><td class="ok">Conforme</td></tr>
+    <tr><td>Texte secondaire</td><td>#9AA6C4</td><td>#0F1422</td><td>7,54</td><td class="ok">Conforme</td></tr>
+    <tr><td>Texte secondaire sur panneau</td><td>#9AA6C4</td><td>#171E31</td><td>6,81</td><td class="ok">Conforme</td></tr>
+    <tr><td>Bouton principal</td><td>#FFFFFF</td><td>#3A63F0</td><td>4,97</td><td class="ok">Conforme</td></tr>
+    <tr><td>Bouton danger</td><td>#FFD5DC</td><td>#1E2740</td><td>11,13</td><td class="ok">Conforme</td></tr>
+    <tr><td>Badge démo</td><td>#1B1300</td><td>#F2A93B</td><td>9,22</td><td class="ok">Conforme</td></tr>
+    <tr><td>Contour de focus</td><td>#FFD166</td><td>#0F1422</td><td>12,74</td><td class="ok">Conforme</td></tr>
+  </tbody>
+</table>
+<p><strong>Trace de la démarche :</strong> la première version utilisait #4F7CFF pour le bouton principal : ratio 3,71, <em>non conforme</em>. La couleur a été assombrie en #3A63F0 (4,97). C'est exactement le type de correction attendu : on mesure, on corrige, on documente.</p>
+
+<h2>3. Typographie et espacements</h2>
+<ul>
+  <li>Police système (« Segoe UI » sous Windows) : aucune police téléchargée (éco-conception, rapidité, confidentialité).</li>
+  <li>Corps 14 px, interlignage 1,45 ; titres de section 12 px en capitales espacées ; numéros de zone 22 px.</li>
+  <li>Rayons : 8 px (contrôles), 10 px (panneaux) ; espacements multiples de 2 px (6, 8, 10, 14, 18).</li>
+</ul>
+
+<h2>4. Composants</h2>
+<div class="comp">
+  <button class="b p">Principal</button><button class="b">Secondaire</button><button class="b d">Danger</button>
+  <span class="badge">Mode démo</span>
+  <div class="zone"><span style="font-size:22px">3</span><span>Principale</span><small style="font-weight:400">fenêtres + icônes</small></div>
+</div>
+<p>États : survol = bordure accent ; focus clavier = contour jaune 3 px (toujours visible, critère RGAA 10.7) ; zone sélectionnée = liseré blanc intérieur.</p>
+
+<h2>5. Écrans</h2>
+<figure><img src="img/m1-zones.png" alt="Écran Zones : profil en haut, liste des écrans et actions à gauche, éditeur avec 5 zones de la disposition prioritaire, panneau de propriétés de la zone Principale à droite"><figcaption>M1 - Onglet Zones (zone « Principale » sélectionnée)</figcaption></figure>
+<figure><img src="img/m2-regles-fenetres.png" alt="Onglet Règles fenêtres : tableau avec une règle chrome*.exe vers la zone 3"><figcaption>M2 - Règles de fenêtres</figcaption></figure>
+<figure><img src="img/m3-regles-icones.png" alt="Onglet Règles icônes : catégories associées à des zones"><figcaption>M3 - Règles d'icônes</figcaption></figure>
+<figure><img src="img/m4-apercu-icones.png" alt="Aperçu : points blancs dans les zones indiquant la future position des icônes"><figcaption>M4 - Aperçu du rangement des icônes</figcaption></figure>
+<figure><img src="img/m5-historique.png" alt="Historique : un instantané avec bouton Restaurer"><figcaption>M5 - Historique et restauration</figcaption></figure>
+<figure><img src="img/m6-fenetre-etroite.png" alt="Fenêtre étroite : les panneaux passent les uns sous les autres"><figcaption>M6 - Fenêtre réduite (760 px) : mise en page en une colonne</figcaption></figure>
+
+<h2>6. Accessibilité (RGAA 4.1) appliquée</h2>
+<table>
+  <thead><tr><th>Thème RGAA</th><th>Mise en œuvre dans DSDO</th></tr></thead>
+  <tbody>
+    <tr><td>3 Couleurs</td><td>Contrastes mesurés ; numéro + nom + usage en plus de la couleur</td></tr>
+    <tr><td>7 Scripts</td><td>Onglets avec rôles ARIA <code>tablist/tab/tabpanel</code>, flèches gauche/droite ; notifications dans une zone <code>aria-live</code></td></tr>
+    <tr><td>8 Éléments obligatoires</td><td><code>lang="fr"</code>, titre de page</td></tr>
+    <tr><td>10 Présentation</td><td>Focus visible, mise en page fluide, <code>prefers-reduced-motion</code> respecté</td></tr>
+    <tr><td>11 Formulaires</td><td>Chaque champ a une étiquette (<code>label</code> ou <code>aria-label</code>)</td></tr>
+    <tr><td>12 Navigation</td><td>Lien d'évitement « Aller au contenu » ; tout est utilisable au clavier (zones : flèches, Maj+flèches, Suppr)</td></tr>
+  </tbody>
+</table>
+
+<h2>7. Éco-conception appliquée</h2>
+<ul>
+  <li>Aucun framework ni bibliothèque côté interface : 4 fichiers, moins de 40 Ko.</li>
+  <li>Aucune police, image ou script distant ; aucune requête réseau.</li>
+  <li>Aucune animation permanente ni minuteur : l'application ne consomme rien quand on ne s'en sert pas.</li>
+  <li>WebView du système (Tauri) au lieu d'un navigateur embarqué complet (Electron) : installateur et mémoire bien plus légers.</li>
+</ul>
+<p>Suite : <a href="../06-prototype/prototype-dsdo.html">prototype cliquable</a>.</p>
+</main>
+</body>
+</html>

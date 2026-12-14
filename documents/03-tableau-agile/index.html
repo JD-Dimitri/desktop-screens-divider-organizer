@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSDO - Tableau agile</title>
+  <link rel="stylesheet" href="board.css">
+  <script src="data.js" defer></script>
+  <script src="board.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>DSDO · Tableau agile <small id="ver"></small></h1>
+    <nav role="tablist" aria-label="Vues">
+      <button role="tab" data-view="board" aria-selected="true">Tableau</button>
+      <button role="tab" data-view="backlog" aria-selected="false">Backlog</button>
+      <button role="tab" data-view="sprints" aria-selected="false">Sprints</button>
+      <button role="tab" data-view="ceremonies" aria-selected="false">Cérémonies</button>
+      <button role="tab" data-view="rules" aria-selected="false">DoR / DoD</button>
+    </nav>
+  </header>
+  <div class="filters">
+    <label>Sprint <select id="fSprint"><option value="">Tous</option></select></label>
+    <label>Epic <select id="fEpic"><option value="">Toutes</option></select></label>
+    <label>Recherche <input id="fText" type="search" placeholder="US-21, icônes…"></label>
+    <button id="addCard" type="button">+ Carte</button>
+    <button id="export" type="button">Exporter JSON</button>
+    <button id="reset" type="button">Réinitialiser</button>
+    <span id="stats" class="stats"></span>
+  </div>
+  <main id="view"></main>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <form method="dialog" id="cardForm">
+      <h2 id="dlgTitle">Carte</h2>
+      <label>Identifiant <input name="id" required pattern="US-[0-9]+"></label>
+      <label>Titre <input name="title" required maxlength="120"></label>
+      <label>Récit utilisateur <textarea name="story" rows="3"></textarea></label>
+      <label>Critères d'acceptation (un par ligne) <textarea name="ac" rows="3"></textarea></label>
+      <div class="row">
+        <label>Points <select name="pts"><option>1</option><option>2</option><option>3</option><option>5</option><option>8</option><option>13</option></select></label>
+        <label>Colonne <select name="col"></select></label>
+        <label>Sprint <select name="sprint"></select></label>
+        <label>Epic <select name="epic"></select></label>
+      </div>
+      <label>Preuve (fichier, test, lien) <input name="proof"></label>
+      <menu>
+        <button value="cancel" formnovalidate>Annuler</button>
+        <button value="delete" class="danger" formnovalidate id="delBtn">Supprimer</button>
+        <button value="save" class="primary">Enregistrer</button>
+      </menu>
+    </form>
+  </dialog>
+</body>
+</html>

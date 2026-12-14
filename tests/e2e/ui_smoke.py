@@ -12,7 +12,8 @@ import sys
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-UI = (ROOT / "app" / "ui" / "index.html").as_uri()
+import os
+UI = (ROOT / (os.environ.get("DSDO_UI") or "app/ui/index.html")).as_uri()
 chrome = sys.argv[1] if len(sys.argv) > 1 else None
 shots = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None
 

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSDO - Wireframes (basse fidélité)</title>
+<style>
+  body { font: 14px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0; background: #fafafa; color: #222; }
+  header, section { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { margin: 0 0 4px; } h2 { border-bottom: 2px solid #222; padding-bottom: 4px; margin-top: 32px; }
+  .note { background: #fff8d6; border-left: 4px solid #e0b400; padding: 8px 12px; }
+  .wf { border: 2px solid #222; background: #fff; display: grid; grid-template-rows: 44px 1fr; height: 460px; margin: 12px 0; font-family: "Comic Sans MS", "Segoe Print", cursive; }
+  .bar { border-bottom: 2px solid #222; display: flex; align-items: center; gap: 8px; padding: 0 10px; }
+  .box { border: 2px dashed #666; padding: 4px 8px; border-radius: 4px; }
+  .btn { border: 2px solid #222; border-radius: 6px; padding: 2px 10px; }
+  .body { display: grid; grid-template-columns: 180px 1fr; min-height: 0; }
+  .side { border-right: 2px solid #222; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .main { padding: 8px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .tabs { display: flex; gap: 4px; } .tabs span { border: 2px solid #222; border-bottom: none; padding: 2px 8px; } .tabs .on { background: #222; color: #fff; }
+  .split { display: grid; grid-template-columns: 1fr 170px; gap: 8px; flex: 1; min-height: 0; }
+  .screen { border: 2px solid #222; position: relative; background: repeating-linear-gradient(45deg, #fff 0 8px, #f0f0f0 8px 16px); }
+  .z { position: absolute; border: 2px solid #222; background: #ffffffcc; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .table { border: 2px solid #222; } .table div { border-bottom: 1px solid #999; padding: 4px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .ann { counter-increment: a; } .num { display: inline-block; background: #d33; color: #fff; border-radius: 50%; width: 20px; height: 20px; text-align: center; font: bold 12px/20px sans-serif; }
+  ol li { margin-bottom: 4px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .flow .box { background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DSDO - Wireframes</h1>
+  <p>Basse fidélité : <strong>structure et contenu</strong>, sans couleurs ni style définitifs. Étape 5 de la méthode (voir 00-methode-agile).</p>
+  <p class="note"><strong>Comment on construit un wireframe :</strong> 1) lister les tâches clés des personas (01 §3) ; 2) pour chaque tâche, l'écran minimal qui la permet ; 3) placer les zones par importance (lecture en Z : haut-gauche → bas-droite) ; 4) annoter chaque zone (numéros rouges) ; 5) faire valider avant de passer à la maquette. Outils possibles : papier, Excalidraw, Figma, ou HTML comme ici.</p>
+</header>
+
+<section>
+  <h2>Enchaînement des écrans</h2>
+  <div class="flow">
+    <span class="box">Lancement</span> → <span class="box">Écran principal : onglet Zones</span> ⇄ <span class="box">Règles fenêtres</span> ⇄ <span class="box">Règles icônes</span> ⇄ <span class="box">Historique icônes</span>
+  </div>
+  <p>Raccourcis globaux (sans ouvrir l'écran) : Ctrl+Alt+1…9 et Ctrl+Alt+0.</p>
+</section>
+
+<section>
+  <h2>W1 - Écran principal, onglet « Zones »</h2>
+  <div class="wf" aria-label="Wireframe écran zones">
+    <div class="bar"><span class="box">Logo DSDO</span><span style="flex:1"></span><span class="num">1</span><span class="box">Profil ▾</span><span class="btn">Activer</span><span class="btn">Nouveau</span><span class="btn">Supprimer</span></div>
+    <div class="body">
+      <div class="side"><b>Écrans</b> <span class="num">2</span><span class="box">Écran 1 ★ 1920×1080</span><span class="box">Écran 2 2560×1440</span><b>Actions</b> <span class="num">3</span><span class="btn">Ranger les fenêtres</span><span class="btn">Aperçu icônes</span><span class="btn">Ranger les icônes</span><small>Aide raccourcis</small></div>
+      <div class="main">
+        <div class="tabs"><span class="on">Zones</span><span>Règles fenêtres</span><span>Règles icônes</span><span>Historique</span></div>
+        <div><span class="num">4</span> <span class="box">Préréglage ▾</span> <span class="btn">Appliquer</span> <span class="btn">+ Zone</span> <span class="box">Marge</span> <span class="box">☐ Tous les écrans</span> <span class="btn">Enregistrer</span></div>
+        <div class="split">
+          <div class="screen"><span class="num" style="position:absolute;right:4px;top:4px">5</span>
+            <div class="z" style="left:0;top:0;width:20%;height:50%">1</div><div class="z" style="left:0;top:50%;width:20%;height:50%">2</div>
+            <div class="z" style="left:20%;top:0;width:60%;height:100%">3 Principale</div>
+            <div class="z" style="left:80%;top:0;width:20%;height:50%">4</div><div class="z" style="left:80%;top:50%;width:20%;height:50%">5</div></div>
+          <div class="box"><span class="num">6</span> <b>Zone sélectionnée</b><br>Nom [____]<br>Usage ▾<br>Couleur ■<br>Coordonnées<br><span class="btn">Supprimer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ol>
+    <li><b>Profils</b> : choisir, activer, créer, supprimer. En haut car c'est le contexte de tout le reste.</li>
+    <li><b>Écrans détectés</b> : sélectionner l'écran édité ; l'écran principal est marqué ★.</li>
+    <li><b>Actions</b> : toujours visibles, quel que soit l'onglet (accès en 1 clic).</li>
+    <li><b>Barre d'outils</b> de l'éditeur : préréglages, ajout, marge, portée, enregistrement.</li>
+    <li><b>Aperçu de l'écran</b> à l'échelle : zones déplaçables (souris + clavier).</li>
+    <li><b>Propriétés</b> de la zone sélectionnée.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>W2 - Onglet « Règles fenêtres »</h2>
+  <div class="wf" style="height:300px">
+    <div class="bar"><span class="box">(en-tête identique)</span></div>
+    <div class="body"><div class="side">(colonne identique)</div>
+      <div class="main"><div class="tabs"><span>Zones</span><span class="on">Règles fenêtres</span><span>Règles icônes</span><span>Historique</span></div>
+        <small><span class="num">1</span> Aide : joker *, ordre par priorité</small>
+        <div class="table"><div><b>Nom</b><b>Exécutable</b><b>Titre contient</b><b>Zone ▾</b><b>Priorité</b><b>Active ✕</b></div><div><span>[____]</span><span>[chrome*.exe]</span><span>[____]</span><span>[3 ▾]</span><span>[10]</span><span>☑ ✕</span></div></div>
+        <div><span class="num">2</span> <span class="btn">+ Règle</span> <span class="btn">Enregistrer les règles</span></div></div></div>
+  </div>
+  <ol><li>Texte d'aide court au-dessus du tableau.</li><li>Ajout en ligne, enregistrement explicite (pas d'enregistrement surprise).</li></ol>
+</section>
+
+<section>
+  <h2>W3 - Onglet « Règles icônes » + aperçu</h2>
+  <div class="wf" style="height:300px">
+    <div class="bar"><span class="box">(en-tête identique)</span></div>
+    <div class="body"><div class="side">(colonne identique)</div>
+      <div class="main"><div class="tabs"><span>Zones</span><span>Règles fenêtres</span><span class="on">Règles icônes</span><span>Historique</span></div>
+        <div class="table"><div><b>Catégorie ▾</b><b>ou nom exact</b><b>Zone ▾</b><b>✕</b><span></span><span></span></div><div><span>[Documents ▾]</span><span>[____]</span><span>[4 ▾]</span><span>✕</span><span></span><span></span></div></div>
+        <div><span class="btn">+ Règle</span> <span class="btn">Enregistrer</span></div>
+        <small><span class="num">1</span> L'aperçu s'affiche dans l'onglet Zones : un point par icône, rouge si la zone est pleine.</small></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>W4 - Onglet « Historique icônes »</h2>
+  <div class="wf" style="height:220px">
+    <div class="bar"><span class="box">(en-tête identique)</span></div>
+    <div class="body"><div class="side">(colonne identique)</div>
+      <div class="main"><div class="tabs"><span>Zones</span><span>Règles fenêtres</span><span>Règles icônes</span><span class="on">Historique</span></div>
+        <div class="box">Avant rangement - 14/12/2026 10:42 - 11 icônes <span class="btn">Restaurer</span></div>
+        <div class="box">Avant rangement - 13/12/2026 18:05 - 11 icônes <span class="btn">Restaurer</span></div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Validation</h2>
+  <p>Wireframes validés le 14/12/2026 → passage à la maquette (05-maquettes) puis au prototype (06-prototype).</p>
+</section>
+</body>
+</html>
