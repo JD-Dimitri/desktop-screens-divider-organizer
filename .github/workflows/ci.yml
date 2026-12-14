@@ -108,6 +108,16 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f hub-requetes-postgresql.sql
           psql -f hub-tests-negatifs-postgresql.sql 2>&1 | tee negatifs.log
           test "$(grep -c ERROR negatifs.log)" -eq 8
+      - name: Sauvegarde et restauration testées (SQLite + PostgreSQL)
+        working-directory: documents/07-donnees
+        run: |
+          sqlite3 t.sqlite ".backup sauvegarde.sqlite"
+          test "$(sqlite3 sauvegarde.sqlite 'SELECT count(*) FROM zone')" = "$(sqlite3 t.sqlite 'SELECT count(*) FROM zone')"
+          pg_dump -Fc -n hub -f hub.dump
+          createdb dsdo_restauree
+          pg_restore -d dsdo_restauree hub.dump
+          test "$(psql -d dsdo_restauree -tAc 'SELECT count(*) FROM hub.licence')" = "2"
+          test "$(psql -d dsdo_restauree -tAc 'SELECT count(*) FROM hub.poste')" = "3"  # 2 du jeu d'essai + 1 ajouté par les tests négatifs
 
   securite:
     name: Audit des dépendances
