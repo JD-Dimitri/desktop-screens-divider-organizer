@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité - DSDO</title>
+  <meta name="description" content="Quelles données DSDO Hub collecte, pourquoi, combien de temps, et comment exercer vos droits (RGPD).">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><strong>DSDO</strong><small>Hub</small></a>
+    <nav aria-label="Navigation principale"><ul class="nav"><li><a href="index.html#espace">Espace client</a></li></ul></nav>
+  </header>
+  <main id="contenu" class="legal">
+    <h1>Politique de confidentialité</h1>
+    <p class="muted">Version du 14/12/2026 - modèle à faire valider avant la mise en ligne publique.</p>
+
+    <h2>1. Responsable du traitement</h2>
+    <p>L'éditeur de DSDO indiqué dans les <a href="mentions-legales.html">mentions légales</a>.</p>
+
+    <h2>2. Données traitées, finalités et bases légales</h2>
+    <table class="grid-table">
+      <thead><tr><th scope="col">Donnée</th><th scope="col">Pourquoi</th><th scope="col">Base légale</th><th scope="col">Durée</th></tr></thead>
+      <tbody>
+        <tr><td>Adresse e-mail</td><td>Identifier votre compte</td><td>Contrat</td><td>Jusqu'à la suppression du compte</td></tr>
+        <tr><td>Mot de passe (sous forme de hachage Argon2id, jamais en clair)</td><td>Authentification</td><td>Contrat</td><td>Idem</td></tr>
+        <tr><td>Profils DSDO synchronisés (dispositions, règles)</td><td>Retrouver vos réglages sur vos PC</td><td>Contrat</td><td>Jusqu'à leur suppression par vous</td></tr>
+        <tr><td>Postes activés (nom choisi, système, empreinte hachée)</td><td>Respect du nombre de postes de la licence</td><td>Contrat</td><td>Jusqu'à leur libération</td></tr>
+        <tr><td>Journal de connexion (date, succès, adresse IP hachée)</td><td>Sécurité : limiter les tentatives</td><td>Intérêt légitime</td><td>Purge prévue après 6 mois</td></tr>
+        <tr><td>Commandes et licences</td><td>Facturation</td><td>Obligation légale</td><td>10 ans (Code de commerce, art. L123-22)</td></tr>
+      </tbody>
+    </table>
+    <p>Aucune donnée n'est vendue, ni utilisée à des fins publicitaires. Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun outil de mesure d'audience tiers.</p>
+
+    <h2>3. Destinataires et hébergement</h2>
+    <p>Seul l'éditeur accède aux données. Hébergement prévu en France ou dans l'Union européenne.</p>
+
+    <h2>4. Vos droits</h2>
+    <p>Accès, rectification, effacement, portabilité, opposition et limitation. Depuis votre espace client vous pouvez, sans nous écrire :</p>
+    <ul>
+      <li>télécharger toutes vos données au format JSON (droit d'accès et de portabilité) ;</li>
+      <li>supprimer votre compte (droit à l'effacement) ; vos factures sont alors conservées sans lien avec votre identité.</li>
+    </ul>
+    <p>Vous pouvez aussi introduire une réclamation auprès de la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+
+    <h2>5. Sécurité</h2>
+    <p>Connexion chiffrée (HTTPS), mots de passe hachés avec Argon2id, limitation des tentatives de connexion, jetons d'accès de 15 minutes, comptes de base de données à privilèges réduits. Détails techniques : document 09-securite du projet.</p>
+  </main>
+  <footer class="foot">
+    <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <span>Ce site n'utilise aucun cookie.</span>
+  </footer>
+</body>
+</html>

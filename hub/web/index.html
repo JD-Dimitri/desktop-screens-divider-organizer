@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSDO - Rangez votre bureau Windows en zones</title>
+  <meta name="description" content="DSDO découpe votre écran en zones, y range automatiquement vos fenêtres et les icônes du bureau, sur un ou plusieurs écrans. Espace client : licences et profils synchronisés.">
+  <meta property="og:title" content="DSDO - Desktop Screen Divider Organiser">
+  <meta property="og:description" content="Découpez l'écran en zones, rangez fenêtres et icônes automatiquement.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="hub.css">
+  <script src="hub.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="#accueil"><span class="logo" aria-hidden="true"></span><strong>DSDO</strong><small>Hub</small></a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav">
+        <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+        <li><a href="#tarif">Tarif</a></li>
+        <li><a href="#espace" id="lienEspace">Espace client</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="hero">
+      <h1>Un écran rangé, sans y penser</h1>
+      <p>DSDO découpe votre écran en zones, y place vos fenêtres d'un raccourci clavier et regroupe les icônes du bureau par type, sur un ou plusieurs écrans.</p>
+      <p><a class="button primary" href="#espace">Accéder à mon espace</a></p>
+    </section>
+
+    <section id="fonctionnalites" aria-labelledby="t-fonc">
+      <h2 id="t-fonc">Fonctionnalités</h2>
+      <ul class="cards">
+        <li><h3>Zones sur mesure</h3><p>Six découpes prêtes à l'emploi ou vos propres zones, à la souris ou au clavier.</p></li>
+        <li><h3>Fenêtres rangées</h3><p>Règles par application : votre éditeur au centre, la messagerie à droite. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> range tout.</p></li>
+        <li><h3>Icônes classées</h3><p>Documents, images, raccourcis… chaque famille dans sa zone, avec retour arrière.</p></li>
+        <li><h3>Plusieurs écrans</h3><p>Une disposition par écran, adaptée à chaque résolution et mise à l'échelle.</p></li>
+      </ul>
+    </section>
+
+    <section id="tarif" aria-labelledby="t-tarif">
+      <h2 id="t-tarif">Tarif</h2>
+      <p class="price"><strong>19 €</strong> TTC, licence perpétuelle, 2 postes. <span class="muted">(Vente en ligne : bientôt disponible.)</span></p>
+    </section>
+
+    <section id="espace" aria-labelledby="t-espace">
+      <h2 id="t-espace">Espace client</h2>
+      <p id="statut" class="status" role="status" aria-live="polite"></p>
+
+      <div id="deconnecte" class="two-cols">
+        <form id="formConnexion" class="panel" novalidate>
+          <h3>Connexion</h3>
+          <label for="cEmail">Adresse e-mail</label>
+          <input id="cEmail" name="email" type="email" autocomplete="username" required>
+          <label for="cPw">Mot de passe</label>
+          <input id="cPw" name="mot_de_passe" type="password" autocomplete="current-password" required>
+          <button class="primary" type="submit">Se connecter</button>
+        </form>
+
+        <form id="formInscription" class="panel" novalidate>
+          <h3>Créer un compte</h3>
+          <label for="iEmail">Adresse e-mail</label>
+          <input id="iEmail" name="email" type="email" autocomplete="email" required>
+          <label for="iPw">Mot de passe <span class="muted">(12 caractères minimum)</span></label>
+          <input id="iPw" name="mot_de_passe" type="password" autocomplete="new-password" minlength="12" maxlength="128" required aria-describedby="iPwAide">
+          <p id="iPwAide" class="muted small">Une phrase de passe facile à retenir est plus sûre qu'un mot compliqué.</p>
+          <label class="check"><input id="iConsent" name="consentement" type="checkbox" required> <span>J'ai lu et j'accepte la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>
+          <button class="primary" type="submit">Créer mon compte</button>
+        </form>
+      </div>
+
+      <div id="connecte" hidden>
+        <div class="account-bar">
+          <span>Connecté : <strong id="moiEmail"></strong></span>
+          <button id="btnDeconnexion" type="button">Se déconnecter</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Mon espace">
+          <button role="tab" id="tab-licences" aria-controls="pan-licences" aria-selected="true">Licences</button>
+          <button role="tab" id="tab-profils" aria-controls="pan-profils" aria-selected="false" tabindex="-1">Profils synchronisés</button>
+          <button role="tab" id="tab-compte" aria-controls="pan-compte" aria-selected="false" tabindex="-1">Mon compte</button>
+        </div>
+
+        <section id="pan-licences" role="tabpanel" aria-labelledby="tab-licences" tabindex="0">
+          <div id="listeLicences"></div>
+        </section>
+
+        <section id="pan-profils" role="tabpanel" aria-labelledby="tab-profils" tabindex="0" hidden>
+          <p class="muted">Les profils sont envoyés par l'application DSDO de chacun de vos PC. Vous pouvez ici les consulter ou les supprimer.</p>
+          <table class="grid-table">
+            <caption class="sr">Profils synchronisés</caption>
+            <thead><tr><th scope="col">Nom</th><th scope="col">Dispositions</th><th scope="col">Version</th><th scope="col">Modifié le</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="listeProfils"></tbody>
+          </table>
+          <pre id="apercuProfil" class="json" hidden></pre>
+        </section>
+
+        <section id="pan-compte" role="tabpanel" aria-labelledby="tab-compte" tabindex="0" hidden>
+          <dl class="facts">
+            <dt>Adresse</dt><dd id="compteEmail"></dd>
+            <dt>Compte créé le</dt><dd id="compteCree"></dd>
+          </dl>
+          <h3>Mes données (RGPD)</h3>
+          <p><button id="btnExport" type="button">Télécharger toutes mes données (JSON)</button></p>
+          <form id="formSuppression" class="panel danger-zone" novalidate>
+            <h4>Supprimer mon compte</h4>
+            <p class="small">Vos profils, postes et historique de connexion sont effacés ; vos factures sont conservées de façon anonyme (obligation légale de 10 ans). Action irréversible.</p>
+            <label for="sPw">Confirmez avec votre mot de passe</label>
+            <input id="sPw" name="mot_de_passe" type="password" autocomplete="current-password" required>
+            <button class="danger" type="submit">Supprimer définitivement</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <span>Ce site n'utilise aucun cookie.</span>
+  </footer>
+</body>
+</html>

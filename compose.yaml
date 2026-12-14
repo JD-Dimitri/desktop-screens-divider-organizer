@@ -1,0 +1,36 @@
+# Environnement de développement du DSDO Hub : PostgreSQL 16 + API/site.
+# 1) cp hub/env.exemple .env   puis remplacer chaque valeur (jamais committer .env)
+# 2) docker compose up --build   puis ouvrir http://localhost:8080
+services:
+  base:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: dsdo_hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+      HUB_APP_PASSWORD: ${HUB_APP_PASSWORD:?définir HUB_APP_PASSWORD dans .env}
+    volumes:
+      # Exécutés une seule fois, à la création du volume : schéma puis mot de passe du compte applicatif.
+      - ./documents/07-donnees/hub-schema-postgresql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./hub/docker/02-mot-de-passe-hub-app.sh:/docker-entrypoint-initdb.d/02-mot-de-passe-hub-app.sh:ro
+      - donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dsdo_hub"]
+      interval: 3s
+      retries: 20
+
+  hub:
+    build:
+      context: .
+      dockerfile: hub/Dockerfile
+    depends_on:
+      base:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://hub_app:${HUB_APP_PASSWORD}@base:5432/dsdo_hub
+      HUB_JWT_SECRET: ${HUB_JWT_SECRET:?définir HUB_JWT_SECRET dans .env}
+      HUB_IP_SALT: ${HUB_IP_SALT:?définir HUB_IP_SALT dans .env}
+    ports:
+      - "127.0.0.1:8080:8080"   # exposé sur la machine locale uniquement
+
+volumes:
+  donnees:

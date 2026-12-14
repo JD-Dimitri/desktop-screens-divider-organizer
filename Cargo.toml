@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["crates/dsdo-core", "crates/dsdo-platform", "app/src-tauri"]
-default-members = ["crates/dsdo-core", "crates/dsdo-platform", "app/src-tauri"]
+members = ["crates/dsdo-core", "crates/dsdo-platform", "app/src-tauri", "hub"]
+default-members = ["crates/dsdo-core", "crates/dsdo-platform", "app/src-tauri", "hub"]
 
 [workspace.package]
 version = "0.1.0"

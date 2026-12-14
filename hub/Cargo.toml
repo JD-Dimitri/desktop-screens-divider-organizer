@@ -1,0 +1,34 @@
+[package]
+name = "dsdo-hub"
+description = "DSDO Hub : API REST (comptes, licences, synchronisation des profils) et site web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.85"
+publish = false
+
+[[bin]]
+name = "dsdo-hub"
+path = "src/main.rs"
+
+[dependencies]
+# Le modèle des profils est partagé avec l'application de bureau (validation identique).
+dsdo-core = { path = "../crates/dsdo-core", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1"] }
+deadpool-postgres = "0.15"
+tower-http = { version = "0.7", features = ["fs", "set-header", "limit"] }
+argon2 = "0.6"
+hmac = "0.13"
+sha2 = "0.11"
+hex = "0.4"
+base64 = "0.22"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

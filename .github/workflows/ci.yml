@@ -125,6 +125,68 @@ jobs:
           test "$(psql -d dsdo_restauree -tAc 'SELECT count(*) FROM hub.licence')" = "2"
           test "$(psql -d dsdo_restauree -tAc 'SELECT count(*) FROM hub.poste')" = "3"  # 2 du jeu d'essai + 1 ajouté par les tests négatifs
 
+  hub-web:
+    name: Hub web (API + PostgreSQL 16 + navigateur)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests unitaires et parcours complet de l'API sur PostgreSQL (tests marqués ignore inclus)
+        env:
+          HUB_TEST_ADMIN_URL: postgres://postgres:ci-only-password@localhost:5432/postgres
+        run: cargo test -p dsdo-hub -- --include-ignored
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.*
+      - name: Site dans un vrai navigateur (serveur réel, base neuve)
+        run: |
+          createdb dsdo_hub_e2e
+          psql -d dsdo_hub_e2e -v ON_ERROR_STOP=1 -q -f documents/07-donnees/hub-schema-postgresql.sql
+          psql -d dsdo_hub_e2e -c "ALTER ROLE hub_app PASSWORD 'ci-only-hub-app'"
+          cargo build -p dsdo-hub
+          DATABASE_URL=postgres://hub_app:ci-only-hub-app@localhost:5432/dsdo_hub_e2e \
+            HUB_JWT_SECRET="$(openssl rand -hex 32)" HUB_IP_SALT="$(openssl rand -hex 32)" \
+            ./target/debug/dsdo-hub > hub.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/api/v1/sante && break; sleep 1; done
+          mkdir -p captures
+          HUB_ADMIN_DB_URL=postgres://postgres:ci-only-password@localhost:5432/dsdo_hub_e2e \
+            python tests/e2e/hub_smoke.py "$(which google-chrome)" captures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-hub
+          path: |
+            captures/
+            hub.log
+
+  image-hub:
+    name: Image Docker du Hub
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image (compilation dans le conteneur, utilisateur non root)
+        run: |
+          docker build -f hub/Dockerfile -t dsdo-hub:ci .
+          test "$(docker run --rm --entrypoint id dsdo-hub:ci -u)" = "10001"
+      - name: Le fichier compose est valide
+        run: |
+          printf 'POSTGRES_PASSWORD=x\nHUB_APP_PASSWORD=x\nHUB_JWT_SECRET=x\nHUB_IP_SALT=x\n' > .env
+          docker compose config --quiet
+
   securite:
     name: Audit des dépendances
     runs-on: ubuntu-latest
