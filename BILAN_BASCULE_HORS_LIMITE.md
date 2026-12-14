@@ -43,7 +43,7 @@ REINIT. : aucune limite annoncée dans cette session (pas de date inventée).
 
 ## Résultats CI (GitHub Actions, workflow « CI »)
 - `feat/documents-et-socle` : commit `0e8ef42` → 6 jobs verts (https://github.com/JD-Dimitri/desktop-screens-divider-organizer/actions/runs/49263601666).
-- `feat/hub-web` : 8 jobs (ajout de « Hub web » et « Image Docker du Hub ») ; résultat du dernier commit à lire dans l'onglet Actions (la restitution du fil indique le résultat vérifié).
+- `feat/hub-web` : commit `dd82674` → job interface ❌ (explorateur non régénéré après une modification de test, corrigé dans le commit suivant) ; commit `c0b8cfc` → **les 8 jobs sont verts** (Linux, Windows, interface + tableau + explorateur, SQL, Hub web, image Docker, audit, installateurs) : https://github.com/JD-Dimitri/desktop-screens-divider-organizer/actions/runs/49337712268
 
 ## Travaux restants
 1. Recette manuelle de l'application sur Windows 11 (US-26) et test de l'installateur (US-25).
@@ -70,9 +70,9 @@ Sur Windows 11 : télécharger l'artefact **dsdo-windows-installateurs** de la d
 |---|---|---|
 | API REST (comptes, licences, profils, RGPD) | ██████████ 100 % | Fait, testé sur PostgreSQL |
 | Site web (vitrine, espace client, légal) | ██████████ 100 % | Fait, testé dans Chrome (bureau et mobile) |
-| Conteneurs + OpenAPI + CI | █████████░ 90 % | Faits ; résultat CI de la branche à confirmer |
+| Conteneurs + OpenAPI + CI | ██████████ 100 % | Faits ; 8 jobs verts sur `c0b8cfc` |
 | Documents, tableau agile, explorateur, grille | ██████████ 100 % | À jour |
-**Global intervention : ≈ 97 %** (reste la confirmation CI)
+**Global intervention : 100 %** du périmètre prévu (revue du PO en attente)
 
 ## JPGLOB - Jauge globale du projet DSDO
 | Domaine | Jauge | État vérifié |
