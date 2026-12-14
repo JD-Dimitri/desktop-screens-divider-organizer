@@ -1,0 +1,12 @@
+/target/
+**/target/
+app/src-tauri/gen/
+node_modules/
+captures/
+*.sqlite
+*.sqlite-journal
+.env
+.env.*
+.DS_Store
+Thumbs.db
+__pycache__/

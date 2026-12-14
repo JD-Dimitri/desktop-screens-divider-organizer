@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSDO - Desktop Screen Divider Organiser</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <div class="brand" aria-label="DSDO">
+      <span class="logo" aria-hidden="true"></span>
+      <span><strong>DSDO</strong> <small>Desktop Screen Divider Organiser</small></span>
+    </div>
+    <div class="profile-bar">
+      <label for="profileSelect">Profil</label>
+      <select id="profileSelect"></select>
+      <button id="activateBtn" type="button">Activer</button>
+      <button id="newProfileBtn" type="button">Nouveau</button>
+      <button id="deleteProfileBtn" type="button" class="danger">Supprimer</button>
+      <span id="demoBadge" class="badge" hidden>Mode démo</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="side" aria-label="Écrans">
+      <h2>Écrans</h2>
+      <ul id="monitorList" class="monitors"></ul>
+      <h2>Actions</h2>
+      <button id="arrangeWindowsBtn" type="button" class="primary">Ranger les fenêtres</button>
+      <label class="check"><input type="checkbox" id="snapUnmatched"> Ranger aussi les fenêtres sans règle</label>
+      <button id="previewIconsBtn" type="button">Aperçu des icônes</button>
+      <button id="arrangeIconsBtn" type="button" class="primary">Ranger les icônes</button>
+      <p class="hint">Raccourcis : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> place la fenêtre active dans la zone N ; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> range tout.</p>
+    </nav>
+
+    <main id="main">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-zones" aria-controls="panel-zones" aria-selected="true">Zones</button>
+        <button role="tab" id="tab-wrules" aria-controls="panel-wrules" aria-selected="false">Règles fenêtres</button>
+        <button role="tab" id="tab-irules" aria-controls="panel-irules" aria-selected="false">Règles icônes</button>
+        <button role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">Historique icônes</button>
+      </div>
+
+      <section id="panel-zones" role="tabpanel" aria-labelledby="tab-zones">
+        <div class="toolbar">
+          <label for="presetSelect">Préréglage</label>
+          <select id="presetSelect"></select>
+          <button id="applyPresetBtn" type="button">Appliquer</button>
+          <button id="addZoneBtn" type="button">+ Zone</button>
+          <label for="gapInput">Marge (px)</label>
+          <input id="gapInput" type="number" min="0" max="100" value="8">
+          <label class="check"><input type="checkbox" id="allMonitors"> Disposition commune à tous les écrans</label>
+          <button id="saveLayoutBtn" type="button" class="primary">Enregistrer</button>
+        </div>
+        <div class="editor-wrap">
+          <div id="screen" class="screen" aria-label="Aperçu de l'écran : déplacez les zones à la souris ou au clavier (flèches, Maj+flèches pour redimensionner)"></div>
+          <form id="zoneForm" class="zone-form" aria-label="Zone sélectionnée">
+            <h3>Zone sélectionnée</h3>
+            <p id="noZone" class="hint">Cliquez une zone pour la modifier.</p>
+            <div id="zoneFields" hidden>
+              <label for="zoneName">Nom</label>
+              <input id="zoneName" maxlength="40" required>
+              <label for="zoneKind">Usage</label>
+              <select id="zoneKind">
+                <option value="mixed">Fenêtres et icônes</option>
+                <option value="windows">Fenêtres seulement</option>
+                <option value="icons">Icônes seulement</option>
+              </select>
+              <label for="zoneColor">Couleur</label>
+              <input id="zoneColor" type="color">
+              <p class="coords" id="zoneCoords"></p>
+              <button id="deleteZoneBtn" type="button" class="danger">Supprimer la zone</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="panel-wrules" role="tabpanel" aria-labelledby="tab-wrules" hidden>
+        <p class="hint">Une règle envoie les fenêtres correspondantes dans une zone. Joker <code>*</code> accepté (ex. <code>chrome*.exe</code>). Ordre : priorité croissante.</p>
+        <table class="grid-table">
+          <thead><tr><th scope="col">Nom</th><th scope="col">Exécutable</th><th scope="col">Titre contient</th><th scope="col">Zone</th><th scope="col">Priorité</th><th scope="col">Active</th><th scope="col"><span class="sr">Supprimer</span></th></tr></thead>
+          <tbody id="wrulesBody"></tbody>
+        </table>
+        <button id="addWRuleBtn" type="button">+ Règle</button>
+        <button id="saveWRulesBtn" type="button" class="primary">Enregistrer les règles</button>
+      </section>
+
+      <section id="panel-irules" role="tabpanel" aria-labelledby="tab-irules" hidden>
+        <p class="hint">Les icônes du bureau de l'écran principal sont classées par catégorie (ou par nom exact) puis rangées dans la zone choisie. Une sauvegarde des positions est faite avant chaque rangement.</p>
+        <table class="grid-table">
+          <thead><tr><th scope="col">Catégorie</th><th scope="col">ou nom exact</th><th scope="col">Zone</th><th scope="col"><span class="sr">Supprimer</span></th></tr></thead>
+          <tbody id="irulesBody"></tbody>
+        </table>
+        <button id="addIRuleBtn" type="button">+ Règle</button>
+        <button id="saveIRulesBtn" type="button" class="primary">Enregistrer les règles</button>
+      </section>
+
+      <section id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <ul id="snapshotList" class="snapshots"></ul>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

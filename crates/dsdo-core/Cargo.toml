@@ -1,0 +1,19 @@
+[package]
+name = "dsdo-core"
+description = "DSDO core: zones, layouts, rules, icon arrangement and persistence (platform independent)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite = { workspace = true, optional = true }
+
+[features]
+default = ["store"]
+# Persistance SQLite (désactivable pour les couches qui n'en ont pas besoin).
+store = ["dep:rusqlite"]
